@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #F6F7FB;
+  --surface: #FFFFFF;
+  --surface-2: #EEF0FA;
+  --ink: #12142B;
+  --ink-soft: #4A4F72;
+  --ink-faint: #8285A8;
+  --primary: #3654F4;
+  --primary-dark: #2540C9;
+  --secondary: #7B5CFA;
+  --accent: #14C9C9;
+  --line: #DCDFEF;
+  --line-strong: #C4C9E8;
+  --radius-node: 10px;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-primary: var(--primary);
+  --color-primary-dark: var(--primary-dark);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tag {
+  font-family: var(--font-mono);
+}
+
+/* Flowchart-notation building blocks used as real UI structure, not decoration */
+
+.node-process {
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-node);
+  background: var(--surface);
+}
+
+.node-terminal {
+  border: 1.5px solid var(--primary);
+  border-radius: 999px;
+  background: var(--surface);
+}
+
+.node-decision {
+  position: relative;
+}
+
+.connector-line {
+  stroke: var(--line-strong);
+  stroke-width: 1.5;
+  fill: none;
+}
+
+.connector-flow {
+  stroke: var(--primary);
+  stroke-width: 1.5;
+  fill: none;
+  stroke-dasharray: 4 4;
+  animation: flow-dash 1.4s linear infinite;
+}
+
+@keyframes flow-dash {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .connector-flow {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.container-page {
+  max-width: 1120px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+::selection {
+  background: var(--secondary);
+  color: white;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
