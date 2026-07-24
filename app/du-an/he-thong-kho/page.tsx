@@ -86,7 +86,7 @@ export default function WarehouseCaseStudy() {
           QUY TRÌNH NGHIỆP VỤ
         </p>
         <h2 className="font-display text-2xl font-semibold mb-2">
-          Swimlane: quy trình nhập kho(Inbound)
+          Swimlane: Quy trình nhập kho (Inbound)
         </h2>
         <p className="text-sm text-[var(--ink-soft)] max-w-2xl mb-6">
           Mình mapping quy trình nhập kho với 4 actors: Nhân viên kho, Quản lý kho, Nhân viên mua hàng
@@ -97,8 +97,9 @@ export default function WarehouseCaseStudy() {
         <div className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-6 md:p-8">
           <SwimlaneDiagram />
         </div>
+        <br></br>
         <h2 className="font-display text-2xl font-semibold mb-2">
-          Swimlane: quy trình xuất kho(Outbound)
+          Swimlane: Quy trình xuất kho (Outbound)
         </h2>
         <p className="text-sm text-[var(--ink-soft)] max-w-2xl mb-6">
           Sau khi phân tích và tham khảo ý kiến từ giảng viên, chúng mình đã sơ đồ hóa
@@ -125,28 +126,59 @@ export default function WarehouseCaseStudy() {
         <div className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-6 md:p-8">
           <UseCaseDiagram />
         </div>
+        <br></br>
+        <h2 className="font-display text-2xl font-semibold mb-2">
+          Phân quyền cho nghiệp vụ nhập kho
+        </h2>
+        <p className="text-sm text-[var(--ink-soft)] max-w-2xl mb-6">
+          Ở nghiệp vụ này, Nhân viên kho, Nhân viên mua hàng và Quản lý kho sẽ là người trực tiếp tham gia
+          vào quy trình nhập kho.
+        </p>
+        <div className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-6 md:p-8">
+          <UseCaseDiagram />
+        </div>
+        <br></br>
       </div>
 
       {/* Outcome */}
       <div className="container-page pb-24">
         <p className="font-mono-tag text-xs tracking-widest text-[var(--primary)] mb-6">
-          KẾT QUẢ
+          KẾT QUẢ CÁ Nhân
         </p>
         <div className="rounded-2xl bg-[var(--ink)] p-8 md:p-10 grid sm:grid-cols-3 gap-8">
           <div>
-            <p className="font-display text-3xl font-semibold text-white">MVP</p>
-            <p className="text-sm text-white/60 mt-1">là giai đoạn dự án đã đạt được</p>
+            <p className="font-display text-3xl font-semibold text-white">6</p>
+            <p className="text-sm text-white/60 mt-1">thành viên team đã dẫn dắt</p>
           </div>
           <div>
-            <p className="font-display text-3xl font-semibold text-white">3</p>
-            <p className="text-sm text-white/60 mt-1">quy trình lõi được chuẩn hóa: Inbound(Nhập kho) &amp; Outbound Inventory &amp; Transfer</p>
+            <p className="font-display text-3xl font-semibold text-white">2</p>
+            <p className="text-sm text-white/60 mt-1">quy trình lõi đã tham gia chuẩn hóa: Inbound(Nhập kho) &amp; Outbound Inventory</p>
           </div>
           <div>
-            <p className="font-display text-3xl font-semibold text-white">1</p>
-            <p className="text-sm text-white/60 mt-1">vòng UAT hoàn chỉnh với stakeholder trước khi đóng dự án</p>
+            <p className="font-display text-3xl font-semibold text-white">40+</p>
+            <p className="text-sm text-white/60 mt-1">màn hình mockup trực quan hóa sản phẩm</p>
+          </div>
+        </div>
+        <br />
+        <div className="container-page pb-24">
+          <p className="font-mono-tag text-xs tracking-widest text-[var(--primary)] mb-6">
+            KẾT QUẢ
+          </p>
+          <div className="rounded-2xl bg-[var(--ink)] p-8 md:p-10 grid sm:grid-cols-3 gap-8">
+            <div>
+              <p className="font-display text-3xl font-semibold text-white">MVP</p>
+              <p className="text-sm text-white/60 mt-1">là giai đoạn dự án đã và đang đạt được</p>
+            </div>
+            <div>
+              <p className="font-display text-3xl font-semibold text-white">3</p>
+              <p className="text-sm text-white/60 mt-1">quy trình lõi được chuẩn hóa: Inbound(Nhập kho) &amp; Outbound Inventory &amp; Transfer</p>
+            </div>
+            <div>
+              <p className="font-display text-3xl font-semibold text-white">70+</p>
+              <p className="text-sm text-white/60 mt-1">màn hình mockup trực quan hóa sản phẩm</p>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  );
+      );
 }

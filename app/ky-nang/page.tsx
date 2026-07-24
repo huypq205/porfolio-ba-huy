@@ -24,7 +24,7 @@ const GROUPS: { title: string; note: string; skills: Skill[] }[] = [
     skills: [
       { name: "Flowchart", level: 5 },
       { name: "Use Case Diagram", level: 4 },
-      { name: "Entity-Relationship Diagram (ERD)", level: 4 },
+      { name: "Entity-Relationship Diagram (ERD)", level: 5 },
       { name: "Software Requirement Specification (SRS)", level: 4 },
     ],
   },
@@ -32,8 +32,8 @@ const GROUPS: { title: string; note: string; skills: Skill[] }[] = [
     title: "Kỹ thuật",
     note: "Nền tảng kỹ thuật để đối thoại hiệu quả với đội phát triển",
     skills: [
-      { name: "SQL Server (kiểm tra dữ liệu backend)", level: 3 },
-      { name: "OOP với Java", level: 3 },
+      { name: "SQL Server (kiểm tra dữ liệu backend)", level: 4 },
+      { name: "OOP với Java", level: 4 },
     ],
   },
   {
@@ -43,7 +43,7 @@ const GROUPS: { title: string; note: string; skills: Skill[] }[] = [
       { name: "SDLC", level: 4 },
       { name: "draw.io & Figma", level: 4 },
       { name: "Git & GitLab", level: 3 },
-      { name: "Microsoft Planner & Teams", level: 3 },
+      { name: "Microsoft Planner/Jira & Teams", level: 3 },
     ],
   },
 ];
