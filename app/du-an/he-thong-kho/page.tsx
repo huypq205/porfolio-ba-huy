@@ -97,7 +97,7 @@ export default function WarehouseCaseStudy() {
         <div className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-6 md:p-8">
           <SwimlaneDiagram />
         </div>
-        <br></br>
+        <br />
         <h2 className="font-display text-2xl font-semibold mb-2">
           Swimlane: Quy trình xuất kho (Outbound)
         </h2>
@@ -126,7 +126,7 @@ export default function WarehouseCaseStudy() {
         <div className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-6 md:p-8">
           <UseCaseDiagram />
         </div>
-        <br></br>
+        <br />
         <h2 className="font-display text-2xl font-semibold mb-2">
           Phân quyền cho nghiệp vụ nhập kho
         </h2>
@@ -137,7 +137,7 @@ export default function WarehouseCaseStudy() {
         <div className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-6 md:p-8">
           <UseCaseDiagram />
         </div>
-        <br></br>
+        <br />
       </div>
 
       {/* Outcome */}
@@ -180,5 +180,7 @@ export default function WarehouseCaseStudy() {
           </div>
         </div>
       </div>
-      );
+    </div>
+
+  );
 }

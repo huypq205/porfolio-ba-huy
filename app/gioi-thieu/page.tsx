@@ -13,11 +13,11 @@ const CERTS = [
 
 const AWARDS = [
   { name: "Học bổng Sinh viên Thành tích Xuất sắc, FPT University", date: "2023 – nay" },
-  { name: "Giải thưởng Sinh viên Xuất sắc", date: "Hè 2025" },
-  { name: "Giải thưởng Sinh viên Giỏi", date: "Học kỳ Thu 2024" },
-  { name: "Giải thưởng Sinh viên Giỏi", date: "Học kỳ Xuân 2025" },
-  { name: "Giải thưởng Sinh viên Giỏi", date: "Học kỳ Thu 2025" },
-  { name: "Giải thưởng Sinh viên Giỏi", date: "Học kỳ Xuân 2026" },
+  { name: "Giải thưởng Sinh viên Xuất sắc", date: "SU2025" },
+  { name: "Giải thưởng Sinh viên Giỏi", date: "Học kỳ FA2024" },
+  { name: "Giải thưởng Sinh viên Giỏi", date: "Học kỳ SP2025" },
+  { name: "Giải thưởng Sinh viên Giỏi", date: "Học kỳ FA2025" },
+  { name: "Giải thưởng Sinh viên Giỏi", date: "Học kỳ SP2026" },
 ];
 
 export default function AboutPage() {
@@ -64,23 +64,24 @@ export default function AboutPage() {
             GIỚI THIỆU
           </p>
           <h1 className="font-display text-3xl md:text-4xl font-semibold tracking-tight mb-6">
-            Sinh viên Hệ thống Thông tin,
+            Sinh viên chuyên ngành Hệ thống Thông tin,
             <br />
-            đang trở thành một Business Analyst.
+            định hướng trở thành một Business Analyst.
           </h1>
           <div className="space-y-4 text-[var(--ink-soft)] leading-relaxed max-w-2xl">
             <p>
-              Mình là sinh viên ngành Hệ thống Thông tin tại FPT University Hà Nội,
-              với nền tảng kỹ thuật vững và tư duy phân tích. Mình đặt mục tiêu trở
+              Xin chào!! Mình là Phạm Quang Huy - sinh viên chuyển ngành Hệ thống Thông tin tại
+              FPT University Hà Nội,
+              với nền tảng kỹ thuật vững chắc và có tư duy phân tích tốt. Mình đặt mục tiêu trở
               thành một Fresher Business Analyst chuyên nghiệp — người có thể đứng
-              giữa bài toán kinh doanh và đội ngũ kỹ thuật, hiểu cả hai ngôn ngữ.
+              giữa bài toán kinh doanh và đội ngũ kỹ thuật.
             </p>
             <p>
               Thế mạnh của mình nằm ở việc xây dựng tài liệu hệ thống rõ ràng —
-              SRS, User Story, Use Case, Flowchart — và thiết kế cơ sở dữ liệu với
+              BRD, SRS, User Story, Use Case, Flowchart — và thiết kế cơ sở dữ liệu với
               SQL Server. Mục tiêu dài hạn là làm chủ business process modeling,
               tối đa hoá giá trị sản phẩm, và tiến tới vai trò Product Owner hoặc
-              Senior BA.
+              Senior BA trong tương lai.
             </p>
           </div>
 
@@ -123,9 +124,8 @@ export default function AboutPage() {
               {CERTS.map((c, i) => (
                 <li
                   key={c.name}
-                  className={`flex items-center justify-between gap-4 px-6 py-4 ${
-                    i !== CERTS.length - 1 ? "border-b border-[var(--line)]" : ""
-                  }`}
+                  className={`flex items-center justify-between gap-4 px-6 py-4 ${i !== CERTS.length - 1 ? "border-b border-[var(--line)]" : ""
+                    }`}
                 >
                   <span className="text-sm font-medium text-[var(--ink)]">{c.name}</span>
                   <span className="font-mono-tag text-xs text-[var(--ink-faint)] shrink-0">
