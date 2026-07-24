@@ -14,7 +14,7 @@ const RESPONSIBILITIES = [
   },
   {
     title: "Mô hình hóa quy trình",
-    desc: "Phân tích và mapping các quy trình lõi (Stock-in, Inventory Transfer) bằng draw.io để dựng Use Case Diagram và Flowchart chi tiết.",
+    desc: "Phân tích và mapping các quy trình lõi (Inbound, Outbound & Inventory Transfer) bằng draw.io để dựng Use Case Diagram và Flowchart chi tiết.",
   },
   {
     title: "Thiết kế CSDL & hệ thống",
@@ -22,7 +22,7 @@ const RESPONSIBILITIES = [
   },
   {
     title: "UAT & bàn giao",
-    desc: "Chủ trì giai đoạn User Acceptance Testing với stakeholder, thu thập phản hồi và quản lý điều chỉnh yêu cầu trước khi đóng dự án.",
+    desc: "Tham gia vào giai đoạn User Acceptance Testing với stakeholder, thu thập phản hồi và quản lý điều chỉnh yêu cầu trước khi đóng dự án.",
   },
 ];
 
@@ -41,12 +41,13 @@ export default function WarehouseCaseStudy() {
           <span className="text-xs text-[var(--ink-faint)]">11/2025 – 04/2026</span>
         </div>
         <h1 className="font-display text-3xl md:text-[2.75rem] leading-tight font-semibold tracking-tight mt-4 max-w-3xl">
-          Hệ thống Quản lý Kho &amp; Tồn kho Điện tử
+          Hệ thống Quản lý đa Kho &amp; Tồn kho Điện tử
         </h1>
         <p className="text-[var(--ink-soft)] leading-relaxed max-w-2xl mt-5">
-          Một hệ thống Java Web quản lý kho cho thiết bị điện tử, xây dựng cho bài
+          Một hệ thống Java Web quản lý đa kho cho thiết bị điện tử, xây dựng cho bài
           toán thực tế: nhiều nhân viên nhập/xuất hàng đồng thời, cần đảm bảo tính
-          toàn vẹn dữ liệu tồn kho và khả năng truy vết từng giao dịch.
+          toàn vẹn dữ liệu tồn kho và khả năng truy vết từng giao dịch. Dự án Quản lý Kho của nhóm mình đã hoàn thiện ở cấp độ MVP (Minimum Viable Product).
+          Nhóm mình tập trung giải quyết triệt để bài toán cốt lõi nhất là luồng Nhập - Xuất - Chuyển kho và Master Data.
         </p>
 
         <div className="mt-8 flex flex-wrap gap-2">
@@ -85,12 +86,24 @@ export default function WarehouseCaseStudy() {
           QUY TRÌNH NGHIỆP VỤ
         </p>
         <h2 className="font-display text-2xl font-semibold mb-2">
-          Swimlane: quy trình nhập kho
+          Swimlane: quy trình nhập kho(Inbound)
         </h2>
         <p className="text-sm text-[var(--ink-soft)] max-w-2xl mb-6">
-          Mình mapping quy trình nhập kho qua ba làn trách nhiệm — Nhân viên kho,
-          Quản lý kho, và Hệ thống — để làm rõ điểm bàn giao và điều kiện phê
-          duyệt trước khi bắt tay code.
+          Mình mapping quy trình nhập kho với 4 actors: Nhân viên kho, Quản lý kho, Nhân viên mua hàng
+          và Nhà cung cấp(External Actor) từ quá trình tạo yêu cầu bổ sung hàng của Nhân viên kho đến
+          khi xuất kho. Ở sprint thực hiện chức năng này, mình là người phụ trách hoàn toàn việc phân tích
+          và tối ưu giải pháp cho nghiệp vụ nhập kho.
+        </p>
+        <div className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-6 md:p-8">
+          <SwimlaneDiagram />
+        </div>
+        <h2 className="font-display text-2xl font-semibold mb-2">
+          Swimlane: quy trình xuất kho(Outbound)
+        </h2>
+        <p className="text-sm text-[var(--ink-soft)] max-w-2xl mb-6">
+          Sau khi phân tích và tham khảo ý kiến từ giảng viên, chúng mình đã sơ đồ hóa
+          quy trình xuất kho với 3 actors tham gia nghiệp vụ này: Nhân viên kho, Nhân viên bán hàng
+          và Khách hàng(External Actor).
         </p>
         <div className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-6 md:p-8">
           <SwimlaneDiagram />
@@ -103,12 +116,11 @@ export default function WarehouseCaseStudy() {
           USE CASE DIAGRAM
         </p>
         <h2 className="font-display text-2xl font-semibold mb-2">
-          Phân quyền chức năng theo vai trò
+          Phân quyền chức năng High Level Diagram
         </h2>
         <p className="text-sm text-[var(--ink-soft)] max-w-2xl mb-6">
-          Hai actor chính — Nhân viên kho và Quản lý kho — có bộ chức năng khác
-          nhau. Sơ đồ này là cơ sở để đội dev thiết kế phân quyền (role-based
-          access) ngay từ đầu.
+          Sẽ có 6 actors tham gia vào hệ thống: Admin, Quản lý kho,
+          Nhân viên mua hàng, Nhân viên bán hàng, Nhân viên kho và Quản lý tổng.
         </p>
         <div className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-6 md:p-8">
           <UseCaseDiagram />
@@ -122,12 +134,12 @@ export default function WarehouseCaseStudy() {
         </p>
         <div className="rounded-2xl bg-[var(--ink)] p-8 md:p-10 grid sm:grid-cols-3 gap-8">
           <div>
-            <p className="font-display text-3xl font-semibold text-white">6</p>
-            <p className="text-sm text-white/60 mt-1">thành viên trong team do mình dẫn dắt</p>
+            <p className="font-display text-3xl font-semibold text-white">MVP</p>
+            <p className="text-sm text-white/60 mt-1">là giai đoạn dự án đã đạt được</p>
           </div>
           <div>
-            <p className="font-display text-3xl font-semibold text-white">2</p>
-            <p className="text-sm text-white/60 mt-1">quy trình lõi được chuẩn hóa: Stock-in &amp; Inventory Transfer</p>
+            <p className="font-display text-3xl font-semibold text-white">3</p>
+            <p className="text-sm text-white/60 mt-1">quy trình lõi được chuẩn hóa: Inbound(Nhập kho) &amp; Outbound Inventory &amp; Transfer</p>
           </div>
           <div>
             <p className="font-display text-3xl font-semibold text-white">1</p>
