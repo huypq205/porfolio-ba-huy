@@ -4,8 +4,8 @@ import FlowDiagram from "@/components/FlowDiagram";
 const STATS = [
   { value: "8.45", label: "GPA hiện tại" },
   { value: "5", label: "kỳ đạt SV Giỏi/Xuất sắc" },
-  { value: "6", label: "thành viên team đã dẫn dắt" },
-  { value: "4", label: "chứng chỉ chuyên môn" },
+  { value: "70+", label: "màn hình mockup trực quan hóa" },
+  //{ value: "4", label: "chứng chỉ chuyên môn" },
 ];
 
 const PROJECTS = [
@@ -35,20 +35,19 @@ export default function Home() {
         <div className="grid md:grid-cols-[1.1fr_0.9fr] gap-12 items-center">
           <div>
             <p className="font-mono-tag text-xs tracking-widest text-[var(--primary)] mb-4">
-              FRESHER BUSINESS ANALYST · HÀ NỘI
+              Every wheel begins with a circle. Every achievement begins with the basics.
             </p>
             <h1 className="font-display text-[2.5rem] leading-[1.1] md:text-6xl md:leading-[1.05] font-semibold tracking-tight text-[var(--ink)]">
-              Biến nhu cầu kinh doanh
-              <br />
-              thành <span className="text-[var(--primary)]">sơ đồ</span>
+
+
+              <span className="text-[var(--primary)]">BUSINESS ANALYST</span>
               {" "}
-              <span className="text-[var(--secondary)]">có cấu trúc</span>.
+              <span className="text-[var(--secondary)]"> - Hà Nội.</span>
             </h1>
             <p className="mt-6 text-[var(--ink-soft)] text-lg leading-relaxed max-w-lg">
-              Mình là Huy — sinh viên Hệ thống Thông tin tại FPT University, hiện
-              đang là Intern BA tại FPT Software. Mình giỏi làm cầu nối giữa
-              stakeholder và đội phát triển: elicit yêu cầu, viết SRS/User Story,
-              vẽ Use Case và ERD, đảm bảo giải pháp đúng với bài toán nghiệp vụ.
+              Mình là Huy — sinh viên Hệ thống Thông tin tại FPT University. Mình luôn tập
+              trung vào việc cung cấp những giải pháp công nghệ khả thi, giúp giải quyết triệt
+              để các điểm nghẽn (pain points) trong vận hành.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
@@ -77,7 +76,7 @@ export default function Home() {
 
       {/* STATS */}
       <section className="container-page py-14 border-t border-[var(--line)]">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div className="grid grid-cols-3 gap-6">
           {STATS.map((stat) => (
             <div key={stat.label}>
               <p className="font-display text-3xl md:text-4xl font-semibold text-[var(--ink)]">
