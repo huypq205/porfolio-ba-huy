@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { FadeIn, Stagger } from "@/components/Motion";
 
 export const metadata: Metadata = {
   title: "Dự án — Phạm Quang Huy",
@@ -29,64 +30,67 @@ const PROJECTS = [
 export default function ProjectsPage() {
   return (
     <div className="container-page py-16 md:py-20">
-      <p className="font-mono-tag text-xs tracking-widest text-[var(--primary)] mb-3">
-        DỰ ÁN
-      </p>
-      <h1 className="font-display text-3xl md:text-4xl font-semibold tracking-tight mb-3">
-        Từ nhu cầu nghiệp vụ đến giải pháp bàn giao
-      </h1>
-      <p className="text-[var(--ink-soft)] max-w-xl leading-relaxed">
-        Hai case study dưới đây trình bày chi tiết cách mình tiếp cận vấn đề,
-        tài liệu đã tạo ra, và vai trò cụ thể trong từng dự án.
-      </p>
+      <FadeIn>
+        <p className="font-mono-tag text-xs tracking-widest text-[var(--primary)] mb-3">
+          DỰ ÁN
+        </p>
+        <h1 className="font-display text-3xl md:text-4xl font-semibold tracking-tight mb-3">
+          Từ nhu cầu nghiệp vụ đến giải pháp bàn giao
+        </h1>
+        <p className="text-[var(--ink-soft)] max-w-xl leading-relaxed">
+          Hai case study dưới đây trình bày chi tiết cách mình tiếp cận vấn đề,
+          tài liệu đã tạo ra, và vai trò cụ thể trong từng dự án.
+        </p>
+      </FadeIn>
 
-      <div className="mt-12 space-y-6">
+      <Stagger className="mt-12 space-y-6">
         {PROJECTS.map((p, i) => (
-          <Link
-            key={p.href}
-            href={p.href}
-            className="group block rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-7 md:p-9 hover:border-[var(--primary)] transition-colors"
-          >
-            <div className="grid md:grid-cols-[auto_1fr_auto] gap-6 items-start">
-              <span className="font-mono-tag text-xs text-[var(--ink-faint)] pt-1">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <div>
-                <div className="flex items-center gap-3 flex-wrap mb-3">
-                  <span className="font-mono-tag text-[10px] tracking-widest px-2.5 py-1 rounded-full bg-[var(--surface-2)] text-[var(--secondary)]">
-                    {p.tag.toUpperCase()}
-                  </span>
-                  <span className="text-xs text-[var(--ink-faint)]">{p.period}</span>
+          <FadeIn key={p.href}>
+            <Link
+              href={p.href}
+              className="card-hover group block rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-7 md:p-9"
+            >
+              <div className="grid md:grid-cols-[auto_1fr_auto] gap-6 items-start">
+                <span className="font-mono-tag text-xs text-[var(--ink-faint)] pt-1">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <div>
+                  <div className="flex items-center gap-3 flex-wrap mb-3">
+                    <span className="font-mono-tag text-[10px] tracking-widest px-2.5 py-1 rounded-full bg-[var(--surface-2)] text-[var(--secondary)]">
+                      {p.tag.toUpperCase()}
+                    </span>
+                    <span className="text-xs text-[var(--ink-faint)]">{p.period}</span>
+                  </div>
+                  <h2 className="font-display text-xl md:text-2xl font-semibold group-hover:text-[var(--primary)] transition-colors">
+                    {p.title}
+                  </h2>
+                  <p className="text-sm text-[var(--ink-soft)] leading-relaxed mt-3 max-w-2xl">
+                    {p.desc}
+                  </p>
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {p.stack.map((s) => (
+                      <span
+                        key={s}
+                        className="tech-badge px-2.5 py-1 rounded-full border border-transparent bg-[var(--surface-2)] text-[11px] font-medium text-[var(--ink-soft)] font-mono-tag"
+                      >
+                        {s}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-                <h2 className="font-display text-xl md:text-2xl font-semibold group-hover:text-[var(--primary)] transition-colors">
-                  {p.title}
-                </h2>
-                <p className="text-sm text-[var(--ink-soft)] leading-relaxed mt-3 max-w-2xl">
-                  {p.desc}
-                </p>
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {p.stack.map((s) => (
-                    <span
-                      key={s}
-                      className="px-2.5 py-1 rounded-full bg-[var(--surface-2)] text-[11px] font-medium text-[var(--ink-soft)] font-mono-tag"
-                    >
-                      {s}
+                <div className="hidden md:flex flex-col items-end gap-1 pt-1">
+                  <span className="text-xs text-[var(--ink-faint)] font-mono-tag">TÀI LIỆU</span>
+                  {p.artifacts.map((a) => (
+                    <span key={a} className="text-xs text-[var(--ink-soft)] font-medium">
+                      {a}
                     </span>
                   ))}
                 </div>
               </div>
-              <div className="hidden md:flex flex-col items-end gap-1 pt-1">
-                <span className="text-xs text-[var(--ink-faint)] font-mono-tag">TÀI LIỆU</span>
-                {p.artifacts.map((a) => (
-                  <span key={a} className="text-xs text-[var(--ink-soft)] font-medium">
-                    {a}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </Link>
+            </Link>
+          </FadeIn>
         ))}
-      </div>
+      </Stagger>
     </div>
   );
 }

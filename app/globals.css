@@ -1,18 +1,18 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #F6F7FB;
+  --bg: #F7F7F7;
   --surface: #FFFFFF;
-  --surface-2: #EEF0FA;
-  --ink: #12142B;
-  --ink-soft: #4A4F72;
-  --ink-faint: #8285A8;
-  --primary: #3654F4;
-  --primary-dark: #2540C9;
-  --secondary: #7B5CFA;
-  --accent: #14C9C9;
-  --line: #DCDFEF;
-  --line-strong: #C4C9E8;
+  --surface-2: #EFEFEF;
+  --ink: #0A0A0A;
+  --ink-soft: #4A4A4A;
+  --ink-faint: #9A9A9A;
+  --primary: #F97316;
+  --primary-dark: #EA6C0A;
+  --secondary: #FB923C;
+  --accent: #FDBA74;
+  --line: #E2E2E2;
+  --line-strong: #C8C8C8;
   --radius-node: 10px;
 }
 
@@ -127,7 +127,7 @@ h4,
   outline-offset: 3px;
 }
 
-.reveal {
+/* .reveal {
   opacity: 0;
   transform: translateY(24px);
   transition: opacity 0.5s ease, transform 0.5s ease;
@@ -136,13 +136,184 @@ h4,
 .reveal.visible {
   opacity: 1;
   transform: translateY(0);
-}
+} */
 
-.lift {
+/* .lift {
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .lift:hover {
   transform: translateY(-4px);
   box-shadow: 0 8px 24px rgba(54, 84, 244, 0.12);
+} */
+.lift {
+  transition:
+    transform .28s ease,
+    box-shadow .28s ease,
+    border-color .28s ease;
+}
+
+.lift:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 16px 40px rgba(54, 84, 244, .12),
+    0 6px 18px rgba(0, 0, 0, .05);
+}
+
+/* ===========================
+   CARD HOVER
+=========================== */
+
+.card-hover {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform .3s ease,
+    box-shadow .3s ease,
+    border-color .3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-8px);
+  border-color: var(--primary);
+  box-shadow:
+    0 20px 45px rgba(54, 84, 244, .14),
+    0 8px 20px rgba(0, 0, 0, .05);
+}
+
+.card-hover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(120deg,
+      transparent 25%,
+      rgba(255, 255, 255, .35) 50%,
+      transparent 75%);
+  transform: translateX(-120%);
+  transition: transform .7s ease;
+  pointer-events: none;
+}
+
+.card-hover:hover::before {
+  transform: translateX(120%);
+}
+
+
+/* ===========================
+   BUTTON
+=========================== */
+
+.btn-hover {
+  transition:
+    transform .22s ease,
+    box-shadow .22s ease,
+    background-color .22s ease,
+    color .22s ease;
+}
+
+.btn-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(54, 84, 244, .18);
+}
+
+.btn-hover:active {
+  transform: scale(.98);
+}
+
+
+/* ===========================
+   TECH BADGE
+=========================== */
+
+.tech-badge {
+  transition:
+    border-color .25s ease,
+    background-color .25s ease,
+    color .25s ease;
+}
+
+.tech-badge:hover {
+  border-color: var(--primary);
+  background: rgba(54, 84, 244, .08);
+  color: var(--primary);
+}
+
+
+/* ===========================
+   NAV UNDERLINE
+=========================== */
+
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 2px;
+  background: var(--primary);
+
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .3s ease;
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+
+/* ===========================
+   NUMBER
+=========================== */
+
+.stat-number {
+  transition:
+    color .25s ease,
+    transform .25s ease;
+}
+
+.stat-number:hover {
+  color: var(--primary);
+  transform: scale(1.05);
+}
+
+
+/* ===========================
+   IMAGE
+=========================== */
+
+.img-hover {
+  overflow: hidden;
+}
+
+.img-hover img {
+  transition: transform .45s ease;
+}
+
+.img-hover:hover img {
+  transform: scale(1.05);
+}
+
+
+/* ===========================
+   SECTION
+=========================== */
+
+.section-divider {
+  position: relative;
+}
+
+.section-divider::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 80px;
+  height: 2px;
+  background: var(--primary);
 }

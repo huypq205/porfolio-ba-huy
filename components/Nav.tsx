@@ -17,23 +17,14 @@ export default function Nav() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[var(--line)] bg-[var(--bg)]/85 backdrop-blur">
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#141414]/90 backdrop-blur">
       <div className="container-page flex h-16 items-center justify-between">
         <Link href="/" className="flex items-center gap-2.5 group" onClick={() => setOpen(false)}>
-          <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
-            <rect x="1.5" y="9" width="12" height="12" rx="3" className="node-process" />
-            <path
-              d="M13.5 15 L21 15 M21 15 L17.5 11.5 M21 15 L17.5 18.5"
-              stroke="var(--primary)"
-              strokeWidth="1.6"
-              fill="none"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="transition-transform group-hover:translate-x-0.5"
-            />
-            <circle cx="25.5" cy="15" r="3" fill="var(--secondary)" />
+          <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" fill="none">
+            <rect x="6" y="9" width="14" height="14" rx="3" stroke="white" strokeWidth="2" />
+            <path d="M17 6 L23 12 L17 18 L11 12 Z" fill="#141414" stroke="var(--primary)" strokeWidth="2" />
           </svg>
-          <span className="font-display font-semibold text-[15px] tracking-tight">
+          <span className="font-display font-semibold text-[15px] tracking-tight text-white">
             Phạm Quang Huy
           </span>
         </Link>
@@ -46,26 +37,21 @@ export default function Nav() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`px-3.5 py-2 rounded-full text-sm font-medium transition-colors ${
-                  active
-                    ? "bg-[var(--ink)] text-white"
-                    : "text-[var(--ink-soft)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)]"
-                }`}
+                className={`px-3.5 py-2 rounded-full text-sm font-medium transition-colors ${active
+                  ? "bg-white/15 text-white"
+                  : "text-white/50 hover:text-white hover:bg-white/10"
+                  }`}
               >
                 {link.label}
               </Link>
             );
           })}
-          <a
-            href="/cv-pham-quang-huy.pdf"
-            className="ml-2 px-4 py-2 rounded-full text-sm font-semibold text-white bg-[var(--primary)] hover:bg-[var(--primary-dark)] transition-colors"
-          >
-            Tải CV
-          </a>
+
+          <a href="https://docs.google.com/document/d/1uB6GKEI255GyGvv5u4nORxRQCqPno4XKwsqL5Dg1J68/edit?usp=sharing" target="_blank" rel="noopener noreferrer" className="ml-2 px-4 py-2 rounded-full text-sm font-semibold text-[#141414] bg-[var(--primary)] hover:bg-[var(--primary-dark)] transition-colors">Xem CV</a>
         </nav>
 
         <button
-          className="md:hidden p-2 -mr-2 text-[var(--ink)]"
+          className="md:hidden p-2 -mr-2 text-white"
           onClick={() => setOpen(!open)}
           aria-label="Mở menu"
           aria-expanded={open}
@@ -82,28 +68,26 @@ export default function Nav() {
         </button>
       </div>
 
-      {open && (
-        <nav className="md:hidden border-t border-[var(--line)] bg-[var(--bg)]">
-          <div className="container-page py-3 flex flex-col gap-1">
-            {LINKS.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setOpen(false)}
-                className="px-3 py-2.5 rounded-lg text-sm font-medium text-[var(--ink-soft)] hover:bg-[var(--surface-2)]"
-              >
-                {link.label}
-              </Link>
-            ))}
-            <a
-              href="/cv-pham-quang-huy.pdf"
-              className="mt-1 px-3 py-2.5 rounded-lg text-sm font-semibold text-white bg-[var(--primary)] text-center"
-            >
-              Tải CV
-            </a>
-          </div>
-        </nav>
-      )}
-    </header>
+      {
+        open && (
+          <nav className="md:hidden border-t border-white/10 bg-[#141414]">
+            <div className="container-page py-3 flex flex-col gap-1">
+              {LINKS.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setOpen(false)}
+                  className="px-3 py-2.5 rounded-lg text-sm font-medium text-white/50 hover:text-white hover:bg-white/10"
+                >
+                  {link.label}
+                </Link>
+              ))}
+
+              <a href="https://docs.google.com/document/d/1uB6GKEI255GyGvv5u4nORxRQCqPno4XKwsqL5Dg1J68/edit?usp=sharing" target="_blank" rel="noopener noreferrer" className="mt-1 px-3 py-2.5 rounded-lg text-sm font-semibold text-[#141414] bg-[var(--primary)] text-center">Xem CV</a>
+            </div>
+          </nav >
+        )
+      }
+    </header >
   );
 }
