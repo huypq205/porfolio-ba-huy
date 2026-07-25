@@ -24,7 +24,7 @@ const PROJECTS = [
     tag: "Intern BA · FPT Software",
     period: "01/2026 – 08/2026",
     title: "AI Agent hỗ trợ Project Manager",
-    desc: "Elicit yêu cầu từ PM, chuyển Business Requirements thành User Story và Flow Chart cho một trợ lý AI nội bộ giúp PM quản lý nhiều dự án song song.",
+    desc: "Elicit yêu cầu từ PM, chuyển Business Requirements thành User Story và Flow Chart cho dự án trợ lý AI nội bộ giúp PM quản lý nhiều dự án song song.",
     stack: ["User Story", "Automation", "Flowchart"],
   },
 ];
@@ -81,11 +81,12 @@ export default function Home() {
           </div>
 
           <FadeIn delay={0.5}>
-            <div className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-4 md:p-6">
-              <p className="font-mono-tag text-[10px] tracking-widest text-[var(--ink-faint)] mb-3">
-                QUY TRÌNH LÀM VIỆC CỦA MÌNH
-              </p>
-              <FlowDiagram />
+            <div className="img-hover rounded-2xl overflow-hidden border border-[var(--line)] aspect-[4/5]">
+              <img
+                // src="/images/chan_dung_4x6.png"
+                alt="Phạm Quang Huy"
+                className="w-full h-full object-cover"
+              />
             </div>
           </FadeIn>
         </div>
