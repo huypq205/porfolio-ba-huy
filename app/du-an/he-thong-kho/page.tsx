@@ -419,7 +419,7 @@ export default function WarehouseCaseStudy() {
       <div id="ket-qua" className="container-page pb-24 scroll-mt-24">
         <FadeIn>
           <p className="font-mono-tag text-xs tracking-widest text-[var(--primary)] mb-2">
-            KẾT QUẢ CÁ NHÂN
+            THÀNH QUẢ CÁ NHÂN
           </p>
           <h2 className="font-display text-2xl font-semibold mb-6">
             Đóng góp của mình trong dự án
@@ -454,7 +454,7 @@ export default function WarehouseCaseStudy() {
 
         <FadeIn delay={0.1}>
           <p className="font-mono-tag text-xs tracking-widest text-[var(--primary)] mb-2 mt-10">
-            KẾT QUẢ DỰ ÁN
+            THÀNH QUẢ DỰ ÁN
           </p>
           <h2 className="font-display text-2xl font-semibold mb-6">
             Những gì cả nhóm đạt được
