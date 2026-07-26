@@ -31,15 +31,11 @@ export default function AboutPage() {
           <div>
             <div className="img-hover aspect-[4/5] rounded-2xl bg-[var(--surface-2)] border border-[var(--line)] flex items-center justify-center overflow-hidden">
               {/* Thay ảnh chân dung thật vào /public/images/portrait.jpg rồi đổi thẻ này thành <img> */}
-              <svg width="90" height="90" viewBox="0 0 90 90" aria-hidden="true">
-                <circle cx="45" cy="34" r="18" fill="none" stroke="var(--ink-faint)" strokeWidth="2" />
-                <path
-                  d="M12 82 C 12 60, 24 50, 45 50 C 66 50, 78 60, 78 82"
-                  fill="none"
-                  stroke="var(--ink-faint)"
-                  strokeWidth="2"
-                />
-              </svg>
+              <img
+                src="/images/chan_dung_4x6.jpg"
+                alt="Phạm Quang Huy"
+                className="w-full h-full object-cover"
+              />
             </div>
             <div className="mt-6 space-y-3 font-mono-tag text-sm">
               <div className="flex justify-between border-b border-[var(--line)] pb-2">

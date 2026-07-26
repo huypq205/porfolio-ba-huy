@@ -83,7 +83,8 @@ export default function Home() {
           <FadeIn delay={0.5}>
             <div className="img-hover rounded-2xl overflow-hidden border border-[var(--line)] aspect-[4/5]">
               <img
-                // src="/images/chan_dung_4x6.png"
+                src="/images/homepage3.jpg"
+                // src="/images/WMS All Diagram-[Use Case ] High Level Diagram.png"
                 alt="Phạm Quang Huy"
                 className="w-full h-full object-cover"
               />
