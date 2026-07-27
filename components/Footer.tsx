@@ -19,10 +19,10 @@ export default function Footer() {
               </div>
             </div>
             <p className="max-w-sm leading-8 text-white/40">
-              Đam mê tìm hiểu bài toán nghiệp vụ và biến
-              yêu cầu thành các giải pháp số hiệu quả. Luôn học hỏi
+              Đam mê tìm hiểu các bài toán nghiệp vụ và biến
+              yêu cầu thành các giải pháp số một cách hiệu quả. Luôn học hỏi
               và phát triển kỹ năng trong lĩnh vực Business Analysis,
-              Mô hình hóa quy trình và Tư duy sản phẩm.
+              mô hình hóa quy trình và Tư duy sản phẩm.
             </p>
           </div>
 

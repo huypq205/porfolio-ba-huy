@@ -12,7 +12,7 @@ const PROJECTS = [
     tag: "Team Leader & BA",
     period: "11/2025 – 04/2026",
     title: "Hệ thống Quản lý Kho & Tồn kho Điện tử",
-    desc: "Dẫn dắt team 6 người xây dựng hệ thống quản lý kho Java Web — mapping quy trình Stock-in/Inventory Transfer, thiết kế ERD, và điều phối UAT với stakeholder trước khi bàn giao.",
+    desc: "Dẫn dắt team 6 thành viên xây dựng hệ thống quản lý kho Java Web — mapping quy trình Inbound/Outbound/Inventory Transfer, thiết kế ERD, và hỗ trợ UAT với stakeholder trước khi bàn giao.",
     stack: ["Java Web (Servlet)", "SQL Server", "Git", "NetBeans", "draw.io"],
     artifacts: ["Use Case Diagram", "Swimlane", "ERD"],
   },
@@ -21,9 +21,9 @@ const PROJECTS = [
     tag: "Intern BA · FPT Software",
     period: "01/2026 – 08/2026",
     title: "AI Agent hỗ trợ Project Manager",
-    desc: "Elicit yêu cầu từ các PM đang quản lý nhiều dự án song song, chuyển hóa thành User Story & Acceptance Criteria cho các tính năng AI Agent mới, đồng thời làm cầu nối theo dõi thay đổi logic với đội phát triển.",
-    stack: ["User Story", "Acceptance Criteria", "Flowchart", "Functional Review"],
-    artifacts: ["User Story", "Flowchart"],
+    desc: "Elicit yêu cầu từ các PM đang quản lý nhiều dự án song song, chuyển hóa thành User Story & Flowchart cho các tính năng AI Agent mới, đồng thời làm cầu nối giữa PM với Dev Team và Test Team.",
+    stack: ["User Story", "SRS", "Flowchart", "Functional Review"],
+    artifacts: ["User Story", "SRS", "Flowchart"],
   },
 ];
 
