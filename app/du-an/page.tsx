@@ -19,7 +19,7 @@ const PROJECTS = [
   {
     href: "/du-an/ai-agent-pm",
     tag: "Intern BA · FPT Software",
-    period: "01/2026 – 08/2026",
+    period: "01/2026 – 01-08/2026",
     title: "AI Agent hỗ trợ Project Manager",
     desc: "Elicit yêu cầu từ các PM đang quản lý nhiều dự án song song, chuyển hóa thành User Story & Flowchart cho các tính năng AI Agent mới, đồng thời làm cầu nối giữa PM với Dev Team và Test Team.",
     stack: ["User Story", "SRS", "Flowchart", "Functional Review"],
