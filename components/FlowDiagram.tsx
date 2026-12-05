@@ -1,10 +1,16 @@
+"use client";
+
+import { useLanguage } from "./LanguageProvider";
+
 export default function FlowDiagram() {
+  const { t } = useLanguage();
+
   return (
     <svg
       viewBox="0 0 920 300"
       className="w-full h-auto"
       role="img"
-      aria-label="Sơ đồ quy trình phân tích nghiệp vụ: từ nhu cầu kinh doanh đến giải pháp triển khai, có vòng lặp điều chỉnh khi chưa đạt yêu cầu"
+      aria-label={t("flow.ariaLabel")}
     >
       {/* connectors first, underneath nodes */}
       <g fill="none">
@@ -28,13 +34,13 @@ export default function FlowDiagram() {
       <g>
         <rect x="10" y="30" width="145" height="60" rx="30" className="node-terminal" />
         <text x="82.5" y="55" textAnchor="middle" className="font-mono-tag" fontSize="9" fill="var(--primary)" letterSpacing="0.5">
-          INPUT
+          {t("flow.input")}
         </text>
         <text x="82.5" y="70" textAnchor="middle" fontSize="12.5" fontWeight="600" fill="var(--ink)">
-          Nhu cầu
+          {t("flow.need1")}
         </text>
         <text x="82.5" y="83" textAnchor="middle" fontSize="12.5" fontWeight="600" fill="var(--ink)">
-          kinh doanh
+          {t("flow.need2")}
         </text>
       </g>
 
@@ -42,13 +48,13 @@ export default function FlowDiagram() {
       <g>
         <rect x="240" y="30" width="155" height="60" className="node-process" />
         <text x="317.5" y="55" textAnchor="middle" className="font-mono-tag" fontSize="9" fill="var(--secondary)" letterSpacing="0.5">
-          BƯỚC 01
+          {t("flow.step1Tag")}
         </text>
         <text x="317.5" y="70" textAnchor="middle" fontSize="12.5" fontWeight="600" fill="var(--ink)">
-          Elicit &amp; phân tích
+          {t("flow.step1Title")}
         </text>
         <text x="317.5" y="83" textAnchor="middle" fontSize="11" fill="var(--ink-soft)">
-          làm việc với stakeholder
+          {t("flow.step1Desc")}
         </text>
       </g>
 
@@ -56,13 +62,13 @@ export default function FlowDiagram() {
       <g>
         <rect x="480" y="30" width="155" height="60" className="node-process" />
         <text x="557.5" y="55" textAnchor="middle" className="font-mono-tag" fontSize="9" fill="var(--secondary)" letterSpacing="0.5">
-          BƯỚC 02
+          {t("flow.step2Tag")}
         </text>
         <text x="557.5" y="70" textAnchor="middle" fontSize="12.5" fontWeight="600" fill="var(--ink)">
-          Đặc tả hệ thống
+          {t("flow.step2Title")}
         </text>
         <text x="557.5" y="83" textAnchor="middle" fontSize="11" fill="var(--ink-soft)">
-          SRS · User Story · ERD
+          {t("flow.step2Desc")}
         </text>
       </g>
 
@@ -74,32 +80,32 @@ export default function FlowDiagram() {
           fill="var(--surface)"
         />
         <text x="765" y="56" textAnchor="middle" fontSize="11" fontWeight="600" fill="var(--ink)">
-          Đạt yêu
+          {t("flow.decision1")}
         </text>
         <text x="765" y="69" textAnchor="middle" fontSize="11" fontWeight="600" fill="var(--ink)">
-          cầu?
+          {t("flow.decision2")}
         </text>
       </g>
       <text x="783" y="120" fontSize="10" fill="var(--ink-faint)" className="font-mono-tag">
-        chưa
+        {t("flow.no")}
       </text>
 
       {/* 5. Terminal: solution */}
       <g>
         <rect x="693" y="150" width="145" height="60" rx="30" className="node-terminal" style={{ borderColor: "var(--accent)" }} />
         <text x="765.5" y="175" textAnchor="middle" className="font-mono-tag" fontSize="9" fill="var(--accent)" letterSpacing="0.5">
-          OUTPUT
+          {t("flow.output")}
         </text>
         <text x="765.5" y="190" textAnchor="middle" fontSize="12.5" fontWeight="600" fill="var(--ink)">
-          Giải pháp
+          {t("flow.solution1")}
         </text>
         <text x="765.5" y="203" textAnchor="middle" fontSize="12.5" fontWeight="600" fill="var(--ink)">
-          triển khai
+          {t("flow.solution2")}
         </text>
       </g>
 
       <text x="530" y="230" fontSize="10.5" fill="var(--ink-faint)" className="font-mono-tag">
-        rồi
+        {t("flow.yes")}
       </text>
     </svg>
   );

@@ -1,45 +1,44 @@
-import type { Metadata } from "next";
+"use client";
+
 import Link from "next/link";
 import { FadeIn, Stagger } from "@/components/Motion";
-
-export const metadata: Metadata = {
-  title: "Dự án — Phạm Quang Huy",
-};
-
-const PROJECTS = [
-  {
-    href: "/du-an/he-thong-kho",
-    tag: "Team Leader & BA",
-    period: "11/2025 – 04/2026",
-    title: "Hệ thống Quản lý Kho & Tồn kho Điện tử",
-    desc: "Dẫn dắt team 6 thành viên xây dựng hệ thống quản lý kho Java Web — mapping quy trình Inbound/Outbound/Inventory Transfer, thiết kế ERD, và hỗ trợ UAT với stakeholder trước khi bàn giao.",
-    stack: ["Java Web (Servlet)", "SQL Server", "Git", "NetBeans", "draw.io"],
-    artifacts: ["Use Case Diagram", "Swimlane", "ERD"],
-  },
-  {
-    href: "/du-an/ai-agent-pm",
-    tag: "Intern BA · FPT Software",
-    period: "01/2026 – 01-08/2026",
-    title: "AI Agent hỗ trợ Project Manager",
-    desc: "Elicit yêu cầu từ các PM đang quản lý nhiều dự án song song, chuyển hóa thành User Story & Flowchart cho các tính năng AI Agent mới, đồng thời làm cầu nối giữa PM với Dev Team và Test Team.",
-    stack: ["User Story", "SRS", "Flowchart", "Functional Review"],
-    artifacts: ["User Story", "SRS", "Flowchart"],
-  },
-];
+import { useLanguage } from "@/components/LanguageProvider";
 
 export default function ProjectsPage() {
+  const { t } = useLanguage();
+
+  const PROJECTS = [
+    {
+      href: "/du-an/he-thong-kho",
+      tag: t("projects.p1.tag"),
+      period: t("projects.p1.period"),
+      title: t("projects.p1.title"),
+      desc: t("projects.p1.desc"),
+      stack: ["Java Web (Servlet)", "SQL Server", "Git", "NetBeans", "draw.io"],
+      artifacts: ["Use Case Diagram", "Swimlane", "ERD"],
+    },
+    {
+      href: "/du-an/ai-agent-pm",
+      tag: t("projects.p2.tag"),
+      period: t("projects.p2.period"),
+      title: t("projects.p2.title"),
+      desc: t("projects.p2.desc"),
+      stack: ["User Story", "SRS", "Flowchart", "Functional Review"],
+      artifacts: ["User Story", "SRS", "Flowchart"],
+    },
+  ];
+
   return (
     <div className="container-page py-16 md:py-20">
       <FadeIn>
         <p className="font-mono-tag text-xs tracking-widest text-[var(--primary)] mb-3">
-          DỰ ÁN
+          {t("projects.label")}
         </p>
         <h1 className="font-display text-3xl md:text-4xl font-semibold tracking-tight mb-3">
-          Từ nhu cầu nghiệp vụ đến giải pháp bàn giao
+          {t("projects.title")}
         </h1>
         <p className="text-[var(--ink-soft)] max-w-xl leading-relaxed">
-          Hai case study dưới đây trình bày chi tiết cách mình tiếp cận vấn đề,
-          tài liệu đã tạo ra, và vai trò cụ thể trong từng dự án.
+          {t("projects.desc")}
         </p>
       </FadeIn>
 
@@ -79,7 +78,7 @@ export default function ProjectsPage() {
                   </div>
                 </div>
                 <div className="hidden md:flex flex-col items-end gap-1 pt-1">
-                  <span className="text-xs text-[var(--ink-faint)] font-mono-tag">TÀI LIỆU</span>
+                  <span className="text-xs text-[var(--ink-faint)] font-mono-tag">{t("projects.artifacts")}</span>
                   {p.artifacts.map((a) => (
                     <span key={a} className="text-xs text-[var(--ink-soft)] font-medium">
                       {a}

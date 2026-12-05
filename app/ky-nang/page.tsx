@@ -1,53 +1,9 @@
-import type { Metadata } from "next";
-import { FadeIn, Stagger } from "@/components/Motion";
+"use client";
 
-export const metadata: Metadata = {
-  title: "Kỹ năng — Phạm Quang Huy",
-};
+import { FadeIn, Stagger } from "@/components/Motion";
+import { useLanguage } from "@/components/LanguageProvider";
 
 type Skill = { name: string; level: number };
-
-const GROUPS: { title: string; note: string; skills: Skill[] }[] = [
-  {
-    title: "Phương pháp luận BA",
-    note: "Requirement Elicitation · Gap Analysis · BPMN · Agile & Waterfall",
-    skills: [
-      { name: "Requirement Elicitation", level: 4 },
-      { name: "Business Process Modeling (BPMN)", level: 4 },
-      { name: "User Story & Acceptance Criteria", level: 4 },
-      { name: "Gap Analysis", level: 3 },
-      { name: "Agile/Scrum & Waterfall", level: 3 },
-    ],
-  },
-  {
-    title: "Tài liệu & Sơ đồ",
-    note: "Soạn thảo đặc tả hệ thống và các loại sơ đồ nghiệp vụ",
-    skills: [
-      { name: "Flowchart", level: 5 },
-      { name: "Use Case Diagram", level: 4 },
-      { name: "Entity-Relationship Diagram (ERD)", level: 5 },
-      { name: "Software Requirement Specification (SRS)", level: 4 },
-    ],
-  },
-  {
-    title: "Kỹ thuật",
-    note: "Nền tảng kỹ thuật để đối thoại hiệu quả với đội phát triển",
-    skills: [
-      { name: "SQL Server (kiểm tra dữ liệu backend)", level: 4 },
-      { name: "OOP với Java", level: 4 },
-    ],
-  },
-  {
-    title: "Quy trình & Công cụ",
-    note: "SDLC, quản lý công việc và cộng tác nhóm",
-    skills: [
-      { name: "SDLC", level: 4 },
-      { name: "draw.io & Figma", level: 4 },
-      { name: "Git & GitLab", level: 3 },
-      { name: "Microsoft Planner/Jira & Teams", level: 3 },
-    ],
-  },
-];
 
 function SkillMeter({ level }: { level: number }) {
   return (
@@ -67,18 +23,61 @@ function SkillMeter({ level }: { level: number }) {
 }
 
 export default function SkillsPage() {
+  const { t } = useLanguage();
+
+  const GROUPS: { title: string; note: string; skills: Skill[] }[] = [
+    {
+      title: t("skills.group1.title"),
+      note: t("skills.group1.note"),
+      skills: [
+        { name: "Requirement Elicitation", level: 4 },
+        { name: "Business Process Modeling (BPMN)", level: 4 },
+        { name: "User Story & Acceptance Criteria", level: 4 },
+        { name: "Communication Skill", level: 4 },
+        { name: "Agile/Scrum & Waterfall", level: 3 },
+      ],
+    },
+    {
+      title: t("skills.group2.title"),
+      note: t("skills.group2.note"),
+      skills: [
+        { name: "Flowchart", level: 5 },
+        { name: "Use Case Diagram", level: 4 },
+        { name: "Entity-Relationship Diagram (ERD)", level: 5 },
+        { name: "Software Requirement Specification (SRS)", level: 4 },
+      ],
+    },
+    {
+      title: t("skills.group3.title"),
+      note: t("skills.group3.note"),
+      skills: [
+        { name: t("skills.group3.sql"), level: 4 },
+        { name: t("skills.group3.java"), level: 4 },
+      ],
+    },
+    {
+      title: t("skills.group4.title"),
+      note: t("skills.group4.note"),
+      skills: [
+        { name: "SDLC", level: 4 },
+        { name: "draw.io & Figma", level: 4 },
+        { name: "Git & GitLab", level: 3 },
+        { name: "Microsoft Planner/Jira & Teams", level: 3 },
+      ],
+    },
+  ];
+
   return (
     <div className="container-page py-16 md:py-20">
       <FadeIn>
         <p className="font-mono-tag text-xs tracking-widest text-[var(--primary)] mb-3">
-          KỸ NĂNG
+          {t("skills.label")}
         </p>
         <h1 className="font-display text-3xl md:text-4xl font-semibold tracking-tight mb-3">
-          Bộ công cụ mình dùng để phân tích nghiệp vụ
+          {t("skills.title")}
         </h1>
         <p className="text-[var(--ink-soft)] max-w-xl leading-relaxed">
-          Mức độ dưới đây phản ánh tự đánh giá dựa trên kinh nghiệm thực tế từ dự án
-          và kỳ thực tập tại FPT Software — không phải điểm chứng chỉ chính thức.
+          {t("skills.desc")}
         </p>
       </FadeIn>
 

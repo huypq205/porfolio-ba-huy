@@ -4,47 +4,43 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { FadeIn, Stagger } from "@/components/Motion";
 import Counter from "@/components/Counter";
+import { useLanguage } from "@/components/LanguageProvider";
 
-const SECTIONS = [
-  { id: "vai-tro", label: "Vai trò & Trách nhiệm" },
-  { id: "mau-tai-lieu", label: "Mẫu tài liệu" },
-  { id: "ket-qua", label: "Kết quả" },
-  { id: "hoc-duoc", label: "Điều mình học được" },
-];
-
-const RESPONSIBILITIES = [
-  {
-    title: "Phân tích yêu cầu",
-    desc: "Làm việc trực tiếp với các PM (stakeholder) để elicit, phân tích và làm rõ yêu cầu nghiệp vụ cho từng tính năng mới của AI Agent.",
-  },
-  {
-    title: "Tài liệu hóa",
-    desc: "Biến nhu cầu nghiệp vụ thô thành đặc tả hệ thống có cấu trúc: User Story, Flowchart và SRS.",
-  },
-  {
-    title: "Kiểm định giải pháp",
-    desc: "Hỗ trợ phân tích luồng hệ thống, xác minh tính toàn vẹn dữ liệu, và thực hiện functional review để đảm bảo tính năng AI khớp với kỳ vọng người dùng.",
-  },
-  {
-    title: "Quản lý thay đổi",
-    desc: "Đóng vai trò cầu nối giữa PM và developer; theo dõi các điều chỉnh logic hệ thống và hỗ trợ xử lý các lỗ hổng chức năng.",
-  },
-];
-
-const STORY_EXAMPLE = {
-  role: "As a Project Manager",
-  goal: "AI Agent tự động tổng hợp trạng thái của tất cả dự án tôi đang quản lý",
-  reason: "tôi không phải kiểm tra thủ công từng dự án riêng lẻ mỗi sáng",
-};
-
-const OUTCOMES = [
-  { end: 3, suffix: "", decimals: 0, label: "quy trình được tự động hóa" },
-  { end: 4, suffix: "x", decimals: 0, label: "giảm thời gian làm việc cho các PM" },
-  { end: 30, suffix: "+", decimals: 0, label: "test case tham gia kiểm thử" },
-];
-
-function SidebarNav() {
+export default function AiAgentCaseStudy() {
+  const { t } = useLanguage();
   const [active, setActive] = useState("vai-tro");
+
+  const SECTIONS = [
+    { id: "vai-tro", label: t("cs.role") },
+    { id: "mau-tai-lieu", label: t("cs.docSample") },
+    { id: "ket-qua", label: t("cs.outcomes") },
+    { id: "hoc-duoc", label: t("cs.lessons") },
+  ];
+
+  const RESPONSIBILITIES = [
+    {
+      title: t("ai.r1.title"),
+      desc: t("ai.r1.desc"),
+    },
+    {
+      title: t("ai.r2.title"),
+      desc: t("ai.r2.desc"),
+    },
+    {
+      title: t("ai.r3.title"),
+      desc: t("ai.r3.desc"),
+    },
+    {
+      title: t("ai.r4.title"),
+      desc: t("ai.r4.desc"),
+    },
+  ];
+
+  const OUTCOMES = [
+    { end: 3, suffix: "", decimals: 0, label: t("ai.outcomes.o1") },
+    { end: 4, suffix: "x", decimals: 0, label: t("ai.outcomes.o2") },
+    { end: 30, suffix: "+", decimals: 0, label: t("ai.outcomes.o3") },
+  ];
 
   useEffect(() => {
     const observers: IntersectionObserver[] = [];
@@ -52,21 +48,23 @@ function SidebarNav() {
       const el = document.getElementById(id);
       if (!el) return;
       const obs = new IntersectionObserver(
-        ([entry]) => { if (entry.isIntersecting) setActive(id); },
+        ([entry]) => {
+          if (entry.isIntersecting) setActive(id);
+        },
         { rootMargin: "-30% 0px -60% 0px" }
       );
       obs.observe(el);
       observers.push(obs);
     });
     return () => observers.forEach((o) => o.disconnect());
-  }, []);
+  }, [SECTIONS]);
 
   const scrollTo = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   return (
-    <>
+    <div>
       {/* Desktop sidebar */}
       <nav className="hidden xl:flex fixed left-6 top-1/2 -translate-y-1/2 z-40 flex-col">
         {SECTIONS.map((s, i) => (
@@ -81,7 +79,8 @@ function SidebarNav() {
                 }}
               />
               {i < SECTIONS.length - 1 && (
-                <div className="w-px h-7 transition-colors duration-500"
+                <div
+                  className="w-px h-7 transition-colors duration-500"
                   style={{ background: active === s.id ? "var(--primary)" : "var(--line)" }}
                 />
               )}
@@ -108,46 +107,38 @@ function SidebarNav() {
             >
               {s.label}
               {active === s.id && (
-                <span className="absolute bottom-0 left-0 right-0 h-0.5 rounded-full"
-                  style={{ background: "var(--primary)" }} />
+                <span
+                  className="absolute bottom-0 left-0 right-0 h-0.5 rounded-full"
+                  style={{ background: "var(--primary)" }}
+                />
               )}
             </button>
           ))}
         </div>
       </nav>
-    </>
-  );
-}
-
-export default function AiAgentCaseStudy() {
-  return (
-    <div>
-      <SidebarNav />
 
       {/* HEADER */}
       <div className="container-page py-16 md:py-20">
         <FadeIn>
           <Link href="/du-an" className="text-sm font-medium text-[var(--ink-faint)] hover:text-[var(--primary)]">
-            ← Tất cả dự án
+            {t("projects.backAll")}
           </Link>
           <div className="mt-6 flex items-center gap-3 flex-wrap">
             <span className="font-mono-tag text-[10px] tracking-widest px-2.5 py-1 rounded-full bg-[var(--surface-2)] text-[var(--secondary)]">
-              INTERN BA · FPT SOFTWARE
+              {t("ai.header.tag")}
             </span>
-            <span className="text-xs text-[var(--ink-faint)]">01/2026 – 08/2026</span>
+            <span className="text-xs text-[var(--ink-faint)]">{t("ai.header.period")}</span>
           </div>
           <h1 className="font-display text-3xl md:text-[2.75rem] leading-tight font-semibold tracking-tight mt-4 max-w-3xl">
-            AI Agent hỗ trợ Project Manager
+            {t("ai.header.title")}
           </h1>
           <p className="text-[var(--ink-soft)] leading-relaxed max-w-2xl mt-5">
-            Một sản phẩm nội bộ của FPT Software, giúp các PM tối ưu hiệu suất khi
-            quản lý nhiều dự án cùng lúc — thông qua một trợ lý AI theo dõi tiến độ,
-            rủi ro và công việc cần ưu tiên.
+            {t("ai.header.desc")}
           </p>
           <div className="mt-8 flex flex-wrap gap-2">
-            {["User Story", "SRS", "Flowchart", "Functional Review"].map((t) => (
-              <span key={t} className="px-3 py-1.5 rounded-full bg-[var(--surface-2)] text-xs font-medium text-[var(--ink-soft)] font-mono-tag">
-                {t}
+            {["User Story", "SRS", "Flowchart", "Functional Review"].map((tech) => (
+              <span key={tech} className="px-3 py-1.5 rounded-full bg-[var(--surface-2)] text-xs font-medium text-[var(--ink-soft)] font-mono-tag">
+                {tech}
               </span>
             ))}
           </div>
@@ -158,7 +149,7 @@ export default function AiAgentCaseStudy() {
       <div id="vai-tro" className="container-page pb-16 scroll-mt-24">
         <FadeIn>
           <p className="font-mono-tag text-xs tracking-widest text-[var(--primary)] mb-6">
-            VAI TRÒ &amp; TRÁCH NHIỆM
+            {t("ai.role.label")}
           </p>
         </FadeIn>
         <Stagger className="grid sm:grid-cols-2 gap-5">
@@ -180,27 +171,25 @@ export default function AiAgentCaseStudy() {
       <div id="mau-tai-lieu" className="container-page pb-16 scroll-mt-24">
         <FadeIn>
           <p className="font-mono-tag text-xs tracking-widest text-[var(--primary)] mb-2">
-            MẪU TÀI LIỆU
+            {t("ai.sample.label")}
           </p>
           <h2 className="font-display text-2xl font-semibold mb-2">
-            Ví dụ minh họa: User Story
+            {t("ai.sample.title")}
           </h2>
           <p className="text-sm text-[var(--ink-soft)] max-w-2xl mb-6">
-            Định dạng mẫu mình dùng để chuyển yêu cầu của PM thành đặc tả mà đội
-            phát triển có thể triển khai trực tiếp (nội dung minh họa, không phải
-            dữ liệu nội bộ thực tế của FPT Software).
+            {t("ai.sample.desc")}
           </p>
           <div className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] overflow-hidden">
             <div className="p-6 md:p-8">
               <span className="font-mono-tag text-[10px] tracking-widest text-[var(--secondary)]">
-                USER STORY
+                {t("ai.sample.storyTag")}
               </span>
               <p className="mt-3 text-[var(--ink)] leading-relaxed">
-                <span className="font-semibold">{STORY_EXAMPLE.role}</span>,{" "}
-                <span className="font-semibold">I want</span>{" "}
-                {STORY_EXAMPLE.goal}{" "}
-                <span className="font-semibold">so that</span>{" "}
-                {STORY_EXAMPLE.reason}.
+                <span className="font-semibold">{t("ai.sample.role")}</span>,{" "}
+                <span className="font-semibold">{t("ai.sample.iWant")}</span>{" "}
+                {t("ai.sample.goal")}{" "}
+                <span className="font-semibold">{t("ai.sample.soThat")}</span>{" "}
+                {t("ai.sample.reason")}.
               </p>
             </div>
           </div>
@@ -211,7 +200,7 @@ export default function AiAgentCaseStudy() {
       <div id="ket-qua" className="container-page pb-16 scroll-mt-24">
         <FadeIn>
           <p className="font-mono-tag text-xs tracking-widest text-[var(--primary)] mb-6">
-            KẾT QUẢ
+            {t("ai.outcomes.label")}
           </p>
         </FadeIn>
         <Stagger className="grid sm:grid-cols-3 gap-5">
@@ -232,19 +221,15 @@ export default function AiAgentCaseStudy() {
       <div id="hoc-duoc" className="container-page pb-24 scroll-mt-24">
         <FadeIn>
           <p className="font-mono-tag text-xs tracking-widest text-[var(--primary)] mb-6">
-            ĐIỀU MÌNH HỌC ĐƯỢC
+            {t("ai.lessons.label")}
           </p>
           <div className="rounded-2xl bg-[var(--ink)] p-8 md:p-10">
             <p className="text-white/80 leading-relaxed max-w-2xl">
-              Làm việc trực tiếp với các PM giàu kinh nghiệm dạy mình một điều rằng phần khó
-              nhất của elicitation không phải là ghi lại yêu cầu, mà là phát hiện
-              những giả định chưa nói ra. Mình học cách đặt câu hỏi &ldquo;tại sao&rdquo; trước
-              khi hỏi &ldquo;cái gì&rdquo;, và luôn xác nhận lại ý hiểu bằng flowchart
-              cụ thể trước khi đội dev bắt đầu code.
+              {t("ai.lessons.text")}
             </p>
           </div>
         </FadeIn>
       </div>
     </div>
   );
-} 
+}

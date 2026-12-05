@@ -1,36 +1,56 @@
-import type { Metadata } from "next";
-import { FadeIn, Stagger } from "@/components/Motion";
+"use client";
 
-export const metadata: Metadata = {
-  title: "Giới thiệu — Phạm Quang Huy",
-};
+import { ArrowUpRight } from "lucide-react";
+import { FadeIn, Stagger } from "@/components/Motion";
+import { useLanguage } from "@/components/LanguageProvider";
 
 const CERTS = [
-  { name: "CertNexus Certified Ethical Emerging Technologist Specialization", date: "01/2026" },
-  { name: "Architecting Solutions on AWS", date: "09/2025" },
-  { name: "Software Development Lifecycle Specialization", date: "09/2025" },
-  { name: "Information Systems Specialization", date: "05/2025" },
-];
-
-const AWARDS = [
-  { name: "Học bổng Sinh viên Thành tích Xuất sắc, FPT University", date: "2023 – nay" },
-  { name: "Giải thưởng Sinh viên Xuất sắc", date: "SU2025" },
-  { name: "Giải thưởng Sinh viên Giỏi", date: "Học kỳ FA2024" },
-  { name: "Giải thưởng Sinh viên Giỏi", date: "Học kỳ SP2025" },
-  { name: "Giải thưởng Sinh viên Giỏi", date: "Học kỳ FA2025" },
-  { name: "Giải thưởng Sinh viên Giỏi", date: "Học kỳ SP2026" },
+  {
+    name: "IBM - Introduction to Business Analysis",
+    date: "09/2026",
+    url: "https://www.coursera.org/account/accomplishments/verify/G50NGYWDUBF6",
+  },
+  {
+    name: "CertNexus Certified Ethical Emerging Technologist Specialization",
+    date: "01/2026",
+    url: "https://www.coursera.org/account/accomplishments/specialization/ZKSB51SISJS2",
+  },
+  {
+    name: "Architecting Solutions on AWS",
+    date: "09/2025",
+    url: "https://www.coursera.org/account/accomplishments/verify/62X7V25JHXWY",
+  },
+  {
+    name: "Software Development Lifecycle Specialization",
+    date: "09/2025",
+    url: "https://www.coursera.org/account/accomplishments/specialization/DTOGPPADMLND",
+  },
+  {
+    name: "Information Systems Specialization",
+    date: "05/2025",
+    url: "https://www.coursera.org/account/accomplishments/specialization/L85SXR8KY9OI",
+  },
 ];
 
 export default function AboutPage() {
+  const { t } = useLanguage();
+
+  const AWARDS = [
+    { name: t("about.awards.scholarship"), date: t("about.awards.period_now") },
+    { name: t("about.awards.excellent"), date: "SU2025" },
+    { name: t("about.awards.good"), date: t("about.awards.sem_fa24") },
+    { name: t("about.awards.good"), date: t("about.awards.sem_sp25") },
+    { name: t("about.awards.good"), date: t("about.awards.sem_fa25") },
+    { name: t("about.awards.good"), date: t("about.awards.sem_sp26") },
+  ];
+
   return (
     <div className="container-page py-16 md:py-20">
       <div className="grid md:grid-cols-[280px_1fr] gap-12">
-
         {/* Portrait + quick facts */}
         <FadeIn>
           <div>
             <div className="img-hover aspect-[4/5] rounded-2xl bg-[var(--surface-2)] border border-[var(--line)] flex items-center justify-center overflow-hidden">
-              {/* Thay ảnh chân dung thật vào /public/images/portrait.jpg rồi đổi thẻ này thành <img> */}
               <img
                 src="/images/chan_dung_4x6.jpg"
                 alt="Phạm Quang Huy"
@@ -39,19 +59,19 @@ export default function AboutPage() {
             </div>
             <div className="mt-6 space-y-3 font-mono-tag text-sm">
               <div className="flex justify-between border-b border-[var(--line)] pb-2">
-                <span className="text-[var(--ink-faint)]">Vị trí</span>
-                <span className="text-[var(--ink)] font-medium">Fresher BA</span>
+                <span className="text-[var(--ink-faint)]">{t("about.fact.position")}</span>
+                <span className="text-[var(--ink)] font-medium">{t("about.fact.positionVal")}</span>
               </div>
               <div className="flex justify-between border-b border-[var(--line)] pb-2">
-                <span className="text-[var(--ink-faint)]">Nơi ở</span>
-                <span className="text-[var(--ink)] font-medium">Hà Nội</span>
+                <span className="text-[var(--ink-faint)]">{t("about.fact.location")}</span>
+                <span className="text-[var(--ink)] font-medium">{t("about.fact.locationVal")}</span>
               </div>
               <div className="flex justify-between border-b border-[var(--line)] pb-2">
-                <span className="text-[var(--ink-faint)]">Điện thoại</span>
+                <span className="text-[var(--ink-faint)]">{t("about.fact.phone")}</span>
                 <span className="text-[var(--ink)] font-medium">0947 711 898</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[var(--ink-faint)]">Email</span>
+                <span className="text-[var(--ink-faint)]">{t("about.fact.email")}</span>
                 <span className="text-[var(--ink)] font-medium">huypq205@gmail.com</span>
               </div>
             </div>
@@ -62,26 +82,19 @@ export default function AboutPage() {
         <div>
           <FadeIn delay={0.1}>
             <p className="font-mono-tag text-xs tracking-widest text-[var(--primary)] mb-3">
-              GIỚI THIỆU
+              {t("about.label")}
             </p>
             <h1 className="font-display text-3xl md:text-4xl font-semibold tracking-tight mb-6">
-              Sinh viên chuyên ngành Hệ thống Thông tin,
+              {t("about.title1")}
               <br />
-              định hướng trở thành một Business Analyst.
+              {t("about.title2")}
             </h1>
             <div className="space-y-4 text-[var(--ink-soft)] leading-relaxed max-w-2xl">
               <p>
-                Xin chào!! Mình là Phạm Quang Huy - sinh viên chuyển ngành Hệ thống Thông tin tại
-                FPT University Hà Nội, với nền tảng kỹ thuật vững chắc và có tư duy phân tích tốt.
-                Mình đặt mục tiêu trở thành một Fresher Business Analyst chuyên nghiệp — người có
-                thể đứng giữa bài toán kinh doanh và đội ngũ kỹ thuật.
+                {t("about.p1")}
               </p>
               <p>
-                Thế mạnh của mình nằm ở việc xây dựng tài liệu hệ thống rõ ràng —
-                BRD, SRS, User Story, Use Case, Flowchart — và thiết kế cơ sở dữ liệu với
-                SQL Server. Mục tiêu dài hạn là làm chủ business process modeling,
-                tối đa hoá giá trị sản phẩm, và tiến tới vai trò Product Owner hoặc
-                Senior BA trong tương lai.
+                {t("about.p2")}
               </p>
             </div>
           </FadeIn>
@@ -90,28 +103,28 @@ export default function AboutPage() {
           <FadeIn delay={0.15}>
             <div className="mt-12">
               <p className="font-mono-tag text-xs tracking-widest text-[var(--secondary)] mb-4">
-                HỌC VẤN
+                {t("about.edu.label")}
               </p>
               <div className="lift rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-6">
                 <div className="flex items-start justify-between gap-4 flex-wrap">
                   <div>
                     <h3 className="font-display font-semibold text-lg">
-                      FPT University Hà Nội
+                      {t("about.edu.school")}
                     </h3>
                     <p className="text-sm text-[var(--ink-soft)] mt-1">
-                      Ngành Hệ thống Thông tin
+                      {t("about.edu.major")}
                     </p>
                   </div>
                   <span className="font-mono-tag text-xs text-[var(--ink-faint)] mt-1">
-                    2023 – nay
+                    {t("about.edu.period")}
                   </span>
                 </div>
                 <div className="mt-4 flex flex-wrap gap-2">
                   <span className="px-3 py-1 rounded-full bg-[var(--surface-2)] text-xs font-semibold text-[var(--primary)]">
-                    GPA 8.45
+                    {t("about.edu.gpa")}
                   </span>
                   <span className="px-3 py-1 rounded-full bg-[var(--surface-2)] text-xs font-medium text-[var(--ink-soft)]">
-                    SV Giỏi/Xuất sắc 5 kỳ liên tiếp
+                    {t("about.edu.award")}
                   </span>
                 </div>
               </div>
@@ -122,19 +135,31 @@ export default function AboutPage() {
           <FadeIn delay={0.2}>
             <div className="mt-10">
               <p className="font-mono-tag text-xs tracking-widest text-[var(--secondary)] mb-4">
-                CHỨNG CHỈ
+                {t("about.certs.label")}
               </p>
               <ul className="space-y-0 rounded-2xl border border-[var(--line)] bg-[var(--surface)] overflow-hidden">
                 {CERTS.map((c, i) => (
                   <li
                     key={c.name}
-                    className={`flex items-center justify-between gap-4 px-6 py-4 transition-colors duration-200 hover:bg-[var(--surface-2)] ${i !== CERTS.length - 1 ? "border-b border-[var(--line)]" : ""
-                      }`}
+                    className={i !== CERTS.length - 1 ? "border-b border-[var(--line)]" : ""}
                   >
-                    <span className="text-sm font-medium text-[var(--ink)]">{c.name}</span>
-                    <span className="font-mono-tag text-xs text-[var(--ink-faint)] shrink-0">
-                      {c.date}
-                    </span>
+                    <a
+                      href={c.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex items-center justify-between gap-4 px-6 py-4 transition-colors duration-200 hover:bg-[var(--surface-2)]"
+                    >
+                      <span className="text-sm font-medium text-[var(--ink)] transition-colors group-hover:text-[var(--primary)]">
+                        {c.name}
+                      </span>
+                      <span className="flex items-center gap-2 font-mono-tag text-xs text-[var(--ink-faint)] shrink-0">
+                        <span>{c.date}</span>
+                        <ArrowUpRight
+                          size={14}
+                          className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--primary)]"
+                        />
+                      </span>
+                    </a>
                   </li>
                 ))}
               </ul>
@@ -145,7 +170,7 @@ export default function AboutPage() {
           <FadeIn delay={0.25}>
             <div className="mt-10">
               <p className="font-mono-tag text-xs tracking-widest text-[var(--secondary)] mb-4">
-                KHEN THƯỞNG
+                {t("about.awards.label")}
               </p>
               <Stagger className="grid sm:grid-cols-2 gap-3">
                 {AWARDS.map((a) => (
@@ -160,7 +185,6 @@ export default function AboutPage() {
             </div>
           </FadeIn>
         </div>
-
       </div>
     </div>
   );
