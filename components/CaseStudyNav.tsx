@@ -48,14 +48,14 @@ export default function CaseStudyNav({ sections }: CaseStudyNavProps) {
   return (
     <>
       {/* Desktop: sticky sidebar */}
-      <nav className="hidden lg:flex fixed left-6 top-1/2 -translate-y-1/2 z-40 flex-col gap-0">
+      <nav className="hidden xl:flex fixed left-6 top-1/2 -translate-y-1/2 z-40 flex-col gap-0">
         {currentSections.map((s, i) => (
           <button
             key={s.id}
             onClick={() => scrollTo(s.id)}
-            className="group flex items-center gap-3 py-2 text-left"
+            className="group flex items-start gap-3 py-1.5 text-left"
           >
-            <div className="flex flex-col items-center">
+            <div className="flex flex-col items-center mt-0.5">
               <div
                 className="w-2.5 h-2.5 rounded-full border-2 transition-all duration-300"
                 style={{
@@ -68,14 +68,14 @@ export default function CaseStudyNav({ sections }: CaseStudyNavProps) {
                 <div
                   className="w-px mt-0 transition-all duration-500"
                   style={{
-                    height: "32px",
+                    height: "28px",
                     background: active === s.id ? "var(--primary)" : "var(--line)",
                   }}
                 />
               )}
             </div>
             <span
-              className="text-xs font-medium transition-all duration-300 whitespace-nowrap opacity-0 group-hover:opacity-100 -translate-x-1 group-hover:translate-x-0"
+              className="text-[11px] font-medium transition-colors duration-300 leading-tight max-w-[120px] text-left"
               style={{ color: active === s.id ? "var(--primary)" : "var(--ink-faint)" }}
             >
               {s.label}
@@ -85,7 +85,7 @@ export default function CaseStudyNav({ sections }: CaseStudyNavProps) {
       </nav>
 
       {/* Mobile: sticky top bar */}
-      <nav className="lg:hidden sticky top-16 z-40 bg-[var(--bg)]/90 backdrop-blur border-b border-[var(--line)] overflow-x-auto">
+      <nav className="xl:hidden sticky top-16 z-40 bg-[var(--bg)]/90 backdrop-blur border-b border-[var(--line)] overflow-x-auto">
         <div className="flex gap-0 px-4 min-w-max">
           {currentSections.map((s) => (
             <button

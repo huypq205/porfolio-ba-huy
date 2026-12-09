@@ -10,8 +10,8 @@ export default function Home() {
   const { t } = useLanguage();
 
   const STATS = [
-    { end: 8.45, decimals: 2, suffix: "", label: t("home.stats.gpa") },
-    { end: 5, decimals: 0, suffix: "", label: t("home.stats.semesters") },
+    { end: 8.5, decimals: 1, suffix: "", label: t("home.stats.gpa") },
+    { end: 6, decimals: 0, suffix: "", label: t("home.stats.semesters") },
     { end: 60, decimals: 0, suffix: "+", label: t("home.stats.mockups") },
   ];
 

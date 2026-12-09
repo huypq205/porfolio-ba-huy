@@ -149,6 +149,9 @@ const C = {
     en: "Interactive UML Activity Swimlane (HTML): Buyer, Support/Admin and Backend across complaint, refund and T+3 settlement.",
   },
   openFull: { vi: "Mở toàn màn hình", en: "Open full screen" },
+  fullSrs: { vi: "Xem SRS đầy đủ", en: "View full SRS" },
+  fullDiagram: { vi: "Xem diagram đầy đủ", en: "View full diagrams" },
+  fullWireframe: { vi: "Xem wireframe đầy đủ", en: "View full wireframe" },
   modelLabel: { vi: "MÔ HÌNH HÓA", en: "MODELING" },
   ucTitle: { vi: "Use Case Diagram", en: "Use Case Diagram" },
   ucDesc: {
@@ -195,6 +198,22 @@ const C = {
     { end: 5, vi: "Màn hình wireframe", en: "Wireframe screens" },
   ],
 };
+
+function FullLink({ href, label }: { href: string; label: string }) {
+  return (
+    <div className="mt-8">
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex items-center gap-2 rounded-lg bg-[var(--primary)] px-5 py-3 font-semibold text-white shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-xl hover:brightness-110"
+      >
+        {label}
+        <span>↗</span>
+      </a>
+    </div>
+  );
+}
 
 function Embed({
   src,
@@ -354,6 +373,9 @@ export default function FoodRescueCaseStudy() {
             </FadeIn>
           ))}
         </Stagger>
+        <FadeIn>
+          <FullLink href={C.links[0].href} label={x(C.fullSrs)} />
+        </FadeIn>
       </div>
 
       {/* SƠ ĐỒ QUY TRÌNH */}
@@ -388,6 +410,9 @@ export default function FoodRescueCaseStudy() {
             openLabel={x(C.openFull)}
           />
         </FadeIn>
+        <FadeIn>
+          <FullLink href={C.links[2].href} label={x(C.fullDiagram)} />
+        </FadeIn>
       </div>
 
       {/* USE CASE & ERD */}
@@ -407,6 +432,9 @@ export default function FoodRescueCaseStudy() {
             <img src="/tui-mu/erd.png" alt="ERD" className="w-full h-auto" />
           </div>
         </FadeIn>
+        <FadeIn>
+          <FullLink href={C.links[2].href} label={x(C.fullDiagram)} />
+        </FadeIn>
       </div>
 
       {/* WIREFRAME */}
@@ -421,6 +449,7 @@ export default function FoodRescueCaseStudy() {
             height={760}
             openLabel={x(C.openFull)}
           />
+          <FullLink href={C.links[1].href} label={x(C.fullWireframe)} />
         </FadeIn>
       </div>
 
