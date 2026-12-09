@@ -71,7 +71,7 @@
 
   "projects.label": "DỰ ÁN",
   "projects.title": "Từ nhu cầu nghiệp vụ đến giải pháp bàn giao",
-  "projects.desc": "Hai case study dưới đây trình bày chi tiết cách mình tiếp cận vấn đề, tài liệu đã tạo ra, và vai trò cụ thể trong từng dự án.",
+  "projects.desc": "Ba case study dưới đây trình bày chi tiết cách mình tiếp cận vấn đề, tài liệu đã tạo ra, và vai trò cụ thể trong từng dự án.",
   "projects.artifacts": "TÀI LIỆU",
   "projects.backAll": "← Tất cả dự án",
 
@@ -117,6 +117,10 @@
   "footer.location": "Hà Nội, Việt Nam",
   "footer.copyright": "© 2026 Phạm Quang Huy. Built with Next.js.",
 
+  "projects.p3.tag": "Business Analyst · Cá nhân",
+  "projects.p3.period": "10/2026 – 11/2026",
+  "projects.p3.title": "Nền tảng Giải cứu Thực phẩm Cận Date – Túi mù (Food Rescue Marketplace)",
+  "projects.p3.desc": "Phân tích và đặc tả 3 bài toán lõi của sàn giải cứu thực phẩm: khóa tồn kho 5 phút, xác thực nhận hàng QR/OTP tại quầy, và khiếu nại – hoàn tiền – đối soát giữa Sàn và Merchant. Sản phẩm gồm SRS, Use Case, Sequence, Swimlane, ERD và wireframe.",
   "cs.role": "Vai trò & Trách nhiệm",
   "cs.process": "Quy trình nghiệp vụ",
   "cs.useCaseDiagram": "Use Case Diagram",

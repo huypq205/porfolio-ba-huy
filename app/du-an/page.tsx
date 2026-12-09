@@ -26,7 +26,16 @@ export default function ProjectsPage() {
       stack: ["User Story", "SRS", "Flowchart", "Functional Review"],
       artifacts: ["User Story", "SRS", "Flowchart"],
     },
-  ];
+    {
+      href: "/du-an/tui-mu-thuc-pham",
+      tag: t("projects.p3.tag"),
+      period: t("projects.p3.period"),
+      title: t("projects.p3.title"),
+      desc: t("projects.p3.desc"),
+      stack: ["SRS", "Use Case", "Sequence", "Swimlane", "ERD", "Wireframe"],
+      artifacts: ["SRS", "Swimlane", "Sequence", "ERD", "Wireframe"],
+    },
+  ].reverse(); // mới nhất lên đầu
 
   return (
     <div className="container-page py-16 md:py-20">

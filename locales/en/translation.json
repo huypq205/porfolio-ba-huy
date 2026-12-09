@@ -71,7 +71,7 @@
 
   "projects.label": "PROJECTS",
   "projects.title": "From business needs to delivered solutions",
-  "projects.desc": "These two case studies detail how I approach problems, the artifacts and specifications produced, and my specific role in each project.",
+  "projects.desc": "These three case studies detail how I approach problems, the artifacts and specifications produced, and my specific role in each project.",
   "projects.artifacts": "ARTIFACTS",
   "projects.backAll": "← All Projects",
 
@@ -117,6 +117,10 @@
   "footer.location": "Hanoi, Vietnam",
   "footer.copyright": "© 2026 Pham Quang Huy. Built with Next.js.",
 
+  "projects.p3.tag": "Business Analyst · Solo",
+  "projects.p3.period": "10/2026 – 11/2026",
+  "projects.p3.title": "Near-Expiry Food Rescue Platform – Blind Box (Food Rescue Marketplace)",
+  "projects.p3.desc": "Analyzed and specified the 3 core problems of a food rescue marketplace: 5-minute inventory locking, QR/OTP pickup verification at the counter, and complaint – refund – settlement between the Platform and Merchants. Deliverables: SRS, Use Cases, Sequence, Swimlanes, ERD and wireframes.",
   "cs.role": "Roles & Responsibilities",
   "cs.process": "Business Workflows",
   "cs.useCaseDiagram": "Use Case Diagram",

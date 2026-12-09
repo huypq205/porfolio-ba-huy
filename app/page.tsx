@@ -32,7 +32,15 @@ export default function Home() {
       desc: t("projects.p2.desc"),
       stack: ["User Story", "Automation", "Flowchart"],
     },
-  ];
+    {
+      href: "/du-an/tui-mu-thuc-pham",
+      tag: t("projects.p3.tag"),
+      period: t("projects.p3.period"),
+      title: t("projects.p3.title"),
+      desc: t("projects.p3.desc"),
+      stack: ["SRS", "Swimlane", "Sequence", "ERD", "Wireframe"],
+    },
+  ].reverse(); // mới nhất lên đầu
 
   return (
     <div>
@@ -131,7 +139,7 @@ export default function Home() {
           </div>
         </FadeIn>
 
-        <Stagger className="grid md:grid-cols-2 gap-6">
+        <Stagger className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {PROJECTS.map((p) => (
             <FadeIn key={p.href}>
               <Link

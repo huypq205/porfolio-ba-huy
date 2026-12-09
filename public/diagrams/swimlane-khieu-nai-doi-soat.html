@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khiếu nại &amp; Đối soát - UML Activity Swimlane Diagram</title>
+  <style>
+    :root {
+      --bg-page: #F8FAFC;
+      --bg-surface: #FFFFFF;
+      --border-subtle: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --accent: #2563EB;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg-page);
+      color: var(--text-primary);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Header & Toolbar */
+    .topbar {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 30;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .title-group h1 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .title-group p {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-group {
+      display: inline-flex;
+      background: #F1F5F9;
+      padding: 2px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 6px 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    button:hover {
+      background: #F1F5F9;
+      border-color: #94A3B8;
+    }
+
+    .btn-group button {
+      border: none;
+      background: transparent;
+      padding: 5px 9px;
+      border-radius: 6px;
+    }
+
+    .btn-group button.active {
+      background: var(--bg-surface);
+      color: var(--accent);
+      box-shadow: var(--shadow-sm);
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+
+    button.primary:hover {
+      background: #1D4ED8;
+    }
+
+    .zoom-badge {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      min-width: 46px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Dynamic Legend Bar */
+    .legend-bar {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 8px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      z-index: 25;
+    }
+
+    .legend-section {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .legend-heading {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .legend-divider {
+      width: 1px;
+      height: 18px;
+      background: var(--border-subtle);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    /* Canvas Viewport */
+    .viewport {
+      flex: 1;
+      overflow: auto;
+      position: relative;
+      background-color: #FFFFFF;
+      background-image: radial-gradient(#E2E8F0 1px, transparent 1px);
+      background-size: 20px 20px;
+      cursor: grab;
+    }
+
+    .viewport.panning {
+      cursor: grabbing;
+      user-select: none;
+    }
+
+    .canvas-stage {
+      transform-origin: 0 0;
+      display: inline-block;
+      padding: 24px;
+      position: relative;
+    }
+
+    .diagram-wrapper {
+      position: relative;
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      box-shadow: var(--shadow-md);
+      overflow: visible;
+    }
+
+    svg#diagram-svg {
+      display: block;
+      font-family: var(--font-sans);
+    }
+
+    /* Interactive States */
+    .node-group,
+    .edge-group {
+      cursor: pointer;
+      transition: opacity 0.18s ease;
+    }
+
+    .dimmed {
+      opacity: 0.15 !important;
+    }
+
+    .highlighted .edge-path {
+      stroke-width: 3px !important;
+    }
+
+    .highlighted .node-shape {
+      filter: drop-shadow(0 0 4px rgba(37, 99, 235, 0.45));
+    }
+
+    /* Tooltip */
+    .tooltip {
+      position: fixed;
+      pointer-events: none;
+      background: #0F172A;
+      color: #F8FAFC;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      line-height: 1.45;
+      max-width: 280px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.14s ease, transform 0.14s ease;
+      z-index: 100;
+    }
+
+    .tooltip.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .tooltip-title {
+      font-weight: 700;
+      margin-bottom: 3px;
+      color: #FFFFFF;
+    }
+
+    .tooltip-meta {
+      font-size: 11px;
+      color: #94A3B8;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="title-group">
+      <h1 id="diagram-title">Khiếu nại &amp; Đối soát</h1>
+      <p id="diagram-subtitle">UML Activity Swimlane - Túi mù thực phẩm</p>
+    </div>
+    <div class="toolbar">
+      <div class="btn-group" aria-label="Hướng sơ đồ">
+        <button id="btn-horizontal" class="active" title="Hướng Ngang (Mặc định)">Ngang</button>
+        <button id="btn-vertical" title="Hướng Dọc">Dọc</button>
+      </div>
+      <div class="btn-group" aria-label="Thu phóng">
+        <button id="btn-zoom-out" title="Thu nhỏ">-</button>
+        <span class="zoom-badge" id="zoom-label">100%</span>
+        <button id="btn-zoom-in" title="Phóng to">+</button>
+        <button id="btn-fit" title="Vừa khung nhìn">Fit</button>
+      </div>
+      <button id="btn-export-svg">Xuất SVG</button>
+      <button id="btn-export-png" class="primary">Xuất PNG 2x</button>
+    </div>
+  </header>
+
+  <section class="legend-bar" id="legend-bar" aria-label="Chú thích màu sắc và ký hiệu"></section>
+
+  <main class="viewport" id="viewport">
+    <div class="canvas-stage" id="canvas-stage">
+      <div class="diagram-wrapper" id="diagram-wrapper">
+        <svg id="diagram-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+    </div>
+  </main>
+
+  <div class="tooltip" id="tooltip"></div>
+
+  <script>
+    // =========================================================================
+    // 1. DIAGRAM CONFIGURATION (100% EXACT CONTENT PRESERVED)
+    // =========================================================================
+    const DIAGRAM_CONFIG = {
+      title: "Khiếu nại & Đối soát",
+      subtitle: "UML Activity Swimlane - Túi mù thực phẩm",
+      orientation: "horizontal",
+      lanes: [
+        { id: "backend", name: "Backend", role: "Hệ thống", bg: "#FFFFFF" },
+        { id: "buyer", name: "Buyer", role: "Người mua", bg: "#F8FAFC" },
+        { id: "cskh", name: "CSKH/Admin", role: "Vận hành", bg: "#FFFFFF" }
+      ],
+      nodes: [
+        { id: "n_start_be", lane: "backend", col: 0, sub: 0, type: "start", title: "Bắt đầu" },
+        { id: "n_noshow", lane: "backend", col: 1, sub: 0, type: "system", title: "Đơn No-show" },
+        { id: "n_lock_btn", lane: "backend", col: 1, sub: 1, type: "system", title: "Khóa nút khiếu nại" },
+        { id: "n_under_2h", lane: "backend", col: 1, sub: 2, type: "decision", title: "Dưới 2h và có ảnh thực tế?" },
+        { id: "n_disputed", lane: "backend", col: 2, sub: 2, type: "system", title: "Chuyển trạng thái = Disputed + gắn cờ Hold Payout" },
+        { id: "n_refund", lane: "backend", col: 3, sub: 2, type: "system", title: "Hoàn tiền" },
+        { id: "n_reconcile", lane: "backend", col: 4, sub: 1, type: "decision", title: "Đối soát T+3: Đơn đang Disputed?" },
+        { id: "n_reject", lane: "backend", col: 4, sub: 2, type: "system", title: "Từ chối" },
+        { id: "n_payout", lane: "backend", col: 5, sub: 0, type: "system", title: "Tổng hợp (Completed + No-show – Hoa hồng – Refunded) & Giải ngân" },
+        { id: "n_hold", lane: "backend", col: 5, sub: 1, type: "system", title: "Hold Payout" },
+        { id: "n_end", lane: "backend", col: 6, sub: 1, type: "end", title: "Kết thúc" },
+        { id: "n_start_buyer", lane: "buyer", col: 0, sub: 0, type: "start", title: "Bắt đầu" },
+        { id: "n_complain", lane: "buyer", col: 1, sub: 0, type: "user", title: "Khiếu nại đơn đã hoàn tất" },
+        { id: "n_verify", lane: "cskh", col: 1, sub: 0, type: "admin", title: "Thẩm định bằng chứng" },
+        { id: "n_approve", lane: "cskh", col: 2, sub: 0, type: "decision", title: "Đồng ý khiếu nại?" }
+      ],
+      edges: [
+        { from: "n_start_be", to: "n_noshow", type: "happy", hFrom: "right", hTo: "left" },
+        { from: "n_noshow", to: "n_reconcile", type: "happy", hFrom: "right", hTo: "top" },
+        { from: "n_start_buyer", to: "n_complain", type: "happy", hFrom: "right", hTo: "left" },
+        { from: "n_complain", to: "n_under_2h", type: "happy", hFrom: "top", hTo: "bottom" },
+        { from: "n_under_2h", to: "n_lock_btn", type: "no", label: "No", hFrom: "top", hTo: "bottom" },
+        { from: "n_under_2h", to: "n_disputed", type: "yes", label: "Yes", hFrom: "right", hTo: "left" },
+        { from: "n_lock_btn", to: "n_reconcile", type: "happy", hFrom: "right", hTo: "left" },
+        { from: "n_disputed", to: "n_reconcile", type: "happy", hFrom: "top", hTo: "left" },
+        { from: "n_disputed", to: "n_verify", type: "happy", hFrom: "bottom", hTo: "top" },
+        { from: "n_verify", to: "n_approve", type: "happy", hFrom: "right", hTo: "left" },
+        { from: "n_approve", to: "n_refund", type: "yes", label: "Yes", hFrom: "right", hTo: "bottom" },
+        { from: "n_approve", to: "n_reject", type: "no", label: "No", hFrom: "right", hTo: "bottom" },
+        { from: "n_refund", to: "n_reconcile", type: "happy", hFrom: "top", hTo: "left" },
+        { from: "n_reject", to: "n_reconcile", type: "happy", hFrom: "top", hTo: "bottom" },
+        { from: "n_reconcile", to: "n_payout", type: "no", label: "No", hFrom: "right", hTo: "left" },
+        { from: "n_reconcile", to: "n_hold", type: "yes", label: "Yes", hFrom: "right", hTo: "left" },
+        { from: "n_payout", to: "n_end", type: "happy", hFrom: "right", hTo: "top" },
+        { from: "n_hold", to: "n_end", type: "happy", hFrom: "right", hTo: "left" }
+      ],
+      legendMeta: {
+        nodesTitle: "Khối UML",
+        edgesTitle: "Loại luồng",
+        nodeTypes: {
+          start: "Bắt đầu",
+          end: "Kết thúc",
+          system: "Xử lý Backend",
+          user: "Thao tác Buyer",
+          admin: "Thao tác CSKH/Admin",
+          decision: "Điểm quyết định"
+        },
+        edgeTypes: {
+          happy: "Luồng xử lý chính",
+          yes: "Nhánh Yes",
+          no: "Nhánh No"
+        }
+      }
+    };
+
+    // =========================================================================
+    // 2. VISUAL THEME TOKENS (LIGHT MODE, SEMANTIC UML)
+    // =========================================================================
+    const NODE_STYLES = {
+      start:    { fill: "#0F172A", stroke: "#0F172A", text: "#0F172A", w: 34, h: 34 },
+      end:      { fill: "#FFFFFF", stroke: "#0F172A", text: "#0F172A", w: 36, h: 36 },
+      system:   { fill: "#F0FDFA", stroke: "#0D9488", accent: "#0D9488", text: "#134E4A", w: 196, h: 68 },
+      user:     { fill: "#EFF6FF", stroke: "#2563EB", accent: "#2563EB", text: "#1E3A8A", w: 196, h: 68 },
+      admin:    { fill: "#F5F3FF", stroke: "#7C3AED", accent: "#7C3AED", text: "#4C1D95", w: 196, h: 68 },
+      decision: { fill: "#FFFBEB", stroke: "#D97706", accent: "#D97706", text: "#92400E", w: 150, h: 92 }
+    };
+
+    const EDGE_STYLES = {
+      happy: { stroke: "#1D4ED8", dash: "", width: 2.1, labelText: "#1E3A8A", labelBorder: "#93C5FD" },
+      yes:   { stroke: "#15803D", dash: "", width: 2.1, labelText: "#166534", labelBorder: "#86EFAC" },
+      no:    { stroke: "#DC2626", dash: "6 4", width: 2.1, labelText: "#991B1B", labelBorder: "#FCA5A5" }
+    };
+
+    // =========================================================================
+    // 3. LAYOUT & ORTHOGONAL A* AUTO-ROUTING ENGINE
+    // =========================================================================
+    const SVG_NS = "http://www.w3.org/2000/svg";
+    let currentOrientation = DIAGRAM_CONFIG.orientation || "horizontal";
+    let currentZoom = 1;
+    let selectedId = null;
+
+    function el(tag, attrs = {}, parent = null) {
+      const node = document.createElementNS(SVG_NS, tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        if (v !== null && v !== undefined) node.setAttribute(k, String(v));
+      }
+      if (parent) parent.appendChild(node);
+      return node;
+    }
+
+    function wrapText(text, maxChars) {
+      if (!text) return [];
+      const words = String(text).split(/\s+/);
+      const lines = [];
+      let cur = "";
+      for (const w of words) {
+        if (!cur) {
+          cur = w;
+        } else if ((cur + " " + w).length <= maxChars) {
+          cur += " " + w;
+        } else {
+          lines.push(cur);
+          cur = w;
+        }
+      }
+      if (cur) lines.push(cur);
+      return lines;
+    }
+
+    function getNodeSize(node) {
+      const st = NODE_STYLES[node.type] || NODE_STYLES.system;
+      let w = st.w;
+      let h = st.h;
+
+      if (["user", "system", "admin"].includes(node.type)) {
+        const isLong = node.title.length > 36;
+        w = isLong ? 220 : 196;
+        const maxChars = isLong ? 25 : 22;
+        const titleLines = wrapText(node.title, maxChars);
+        const neededH = 26 + titleLines.length * 16;
+        h = Math.max(h, neededH);
+      } else if (node.type === "decision") {
+        const isLong = node.title.length > 20;
+        w = isLong ? 186 : 150;
+        h = isLong ? 116 : 92;
+      }
+      return { w, h };
+    }
+
+    function computeLayout(config, orientation) {
+      const isHoriz = orientation === "horizontal";
+      const HEADER_SIZE = isHoriz ? 156 : 64;
+      const STEP_GUTTER = 76;
+      const LANE_GUTTER = 64;
+      const OUTER_PAD = 46;
+
+      const laneIndexMap = new Map();
+      config.lanes.forEach((l, i) => laneIndexMap.set(l.id, i));
+
+      const laneSubCounts = config.lanes.map(() => 1);
+      let maxCol = 0;
+      const colMaxW = new Map();
+      const colMaxH = new Map();
+
+      config.nodes.forEach((n) => {
+        const li = laneIndexMap.get(n.lane);
+        if (li === undefined) return;
+        const sub = n.sub || 0;
+        if (sub + 1 > laneSubCounts[li]) laneSubCounts[li] = sub + 1;
+        if (n.col > maxCol) maxCol = n.col;
+        const sz = getNodeSize(n);
+        colMaxW.set(n.col, Math.max(colMaxW.get(n.col) || 84, sz.w));
+        colMaxH.set(n.col, Math.max(colMaxH.get(n.col) || 64, sz.h));
+      });
+
+      const laneSubSizes = config.lanes.map((lane, li) => {
+        const sizes = new Array(laneSubCounts[li]).fill(isHoriz ? 92 : 210);
+        config.nodes.forEach((n) => {
+          if (n.lane !== lane.id) return;
+          const sub = n.sub || 0;
+          const sz = getNodeSize(n);
+          sizes[sub] = Math.max(sizes[sub], isHoriz ? sz.h + 22 : sz.w + 22);
+        });
+        return sizes;
+      });
+
+      const stepCenters = [];
+      const stepGutters = [];
+      let cursor = HEADER_SIZE + OUTER_PAD;
+      stepGutters.push(cursor - OUTER_PAD / 2);
+
+      for (let c = 0; c <= maxCol; c++) {
+        const span = isHoriz ? (colMaxW.get(c) || 120) : (colMaxH.get(c) || 76);
+        stepCenters.push(cursor + span / 2);
+        cursor += span;
+        if (c < maxCol) {
+          stepGutters.push(cursor + STEP_GUTTER / 2);
+          cursor += STEP_GUTTER;
+        }
+      }
+      cursor += OUTER_PAD;
+      stepGutters.push(cursor - OUTER_PAD / 2);
+      const totalStepAxis = cursor;
+
+      const laneBands = [];
+      const laneGutters = [];
+      let laneCursor = 0;
+
+      config.lanes.forEach((lane, li) => {
+        const start = laneCursor;
+        const subCenters = [];
+        laneCursor += OUTER_PAD;
+        laneGutters.push(laneCursor - OUTER_PAD / 2);
+        const subSizes = laneSubSizes[li];
+        for (let s = 0; s < subSizes.length; s++) {
+          subCenters.push(laneCursor + subSizes[s] / 2);
+          laneCursor += subSizes[s];
+          if (s < subSizes.length - 1) {
+            laneGutters.push(laneCursor + LANE_GUTTER / 2);
+            laneCursor += LANE_GUTTER;
+          }
+        }
+        laneCursor += OUTER_PAD;
+        laneGutters.push(laneCursor - OUTER_PAD / 2);
+        laneBands.push({
+          ...lane,
+          index: li,
+          start,
+          size: laneCursor - start,
+          subCenters
+        });
+      });
+      const totalLaneAxis = laneCursor;
+
+      const nodeMap = new Map();
+      const positionedNodes = config.nodes.map((n) => {
+        const li = laneIndexMap.get(n.lane);
+        const band = laneBands[li];
+        const sz = getNodeSize(n);
+        const stepCenter = stepCenters[n.col];
+        const laneCenter = band.subCenters[n.sub || 0];
+        const cx = isHoriz ? stepCenter : laneCenter;
+        const cy = isHoriz ? laneCenter : stepCenter;
+        const rect = {
+          ...n,
+          cx,
+          cy,
+          w: sz.w,
+          h: sz.h,
+          x: cx - sz.w / 2,
+          y: cy - sz.h / 2,
+          laneIndex: li
+        };
+        nodeMap.set(n.id, rect);
+        return rect;
+      });
+
+      return {
+        isHoriz,
+        headerSize: HEADER_SIZE,
+        width: isHoriz ? totalStepAxis : totalLaneAxis,
+        height: isHoriz ? totalLaneAxis : totalStepAxis,
+        laneBands,
+        nodes: positionedNodes,
+        nodeMap,
+        xRails: isHoriz ? stepGutters : laneGutters,
+        yRails: isHoriz ? laneGutters : stepGutters
+      };
+    }
+
+    function choosePortSides(edge, src, dst, isHoriz) {
+      if (isHoriz && edge.hFrom && edge.hTo) {
+        return { fromSide: edge.hFrom, toSide: edge.hTo };
+      }
+
+      const dx = dst.cx - src.cx;
+      const dy = dst.cy - src.cy;
+      let fromSide, toSide;
+
+      if (isHoriz) {
+        fromSide = edge.hFrom || (Math.abs(dx) < 20 ? (dy >= 0 ? "bottom" : "top") : (dx > 0 ? "right" : (dy >= 0 ? "bottom" : "top")));
+        toSide = edge.hTo || (Math.abs(dx) < 20 ? (dy >= 0 ? "top" : "bottom") : (dx > 0 ? "left" : (dy >= 0 ? "top" : "bottom")));
+      } else {
+        if (Math.abs(dy) >= Math.abs(dx)) {
+          fromSide = dy >= 0 ? "bottom" : "top";
+          toSide = dy >= 0 ? "top" : "bottom";
+        } else {
+          fromSide = dx >= 0 ? "right" : "left";
+          toSide = dx >= 0 ? "left" : "right";
+        }
+      }
+      return { fromSide, toSide };
+    }
+
+    function assignMultiPorts(edges, nodeMap, isHoriz) {
+      const buckets = new Map();
+      const edgeMeta = edges.map((e, idx) => {
+        const src = nodeMap.get(e.from);
+        const dst = nodeMap.get(e.to);
+        const { fromSide, toSide } = choosePortSides(e, src, dst, isHoriz);
+        const meta = { idx, edge: e, src, dst, fromSide, toSide };
+
+        const addBucket = (nodeId, side, role, primaryKey, secondaryKey) => {
+          const key = `${nodeId}:${side}`;
+          if (!buckets.has(key)) buckets.set(key, []);
+          buckets.get(key).push({ meta, role, primaryKey, secondaryKey });
+        };
+
+        // Tie-breaking ensures parallel exits/entries never cross
+        const srcPrimary = (fromSide === "left" || fromSide === "right") ? dst.cy : dst.cx;
+        const srcSecondary = (fromSide === "left" || fromSide === "right")
+          ? (dst.cy < src.cy ? dst.cx : -dst.cx)
+          : dst.cy;
+        const dstPrimary = (toSide === "left" || toSide === "right") ? src.cy : src.cx;
+        const dstSecondary = (toSide === "left" || toSide === "right") ? src.cx : src.cy;
+
+        addBucket(src.id, fromSide, "from", srcPrimary, srcSecondary);
+        addBucket(dst.id, toSide, "to", dstPrimary, dstSecondary);
+        return meta;
+      });
+
+      for (const [key, items] of buckets.entries()) {
+        const [nodeId, side] = key.split(":");
+        const node = nodeMap.get(nodeId);
+        items.sort((a, b) => (a.primaryKey - b.primaryKey) || (a.secondaryKey - b.secondaryKey));
+        const count = items.length;
+        const isCircle = ["start", "end"].includes(node.type);
+        const isDiamond = node.type === "decision";
+
+        items.forEach((item, i) => {
+          let px, py;
+
+          if (isDiamond && count > 1) {
+            // Exact points along diamond perimeter near vertex
+            const spreadY = Math.min(node.h * 0.34, (count - 1) * 16);
+            const spreadX = Math.min(node.w * 0.34, (count - 1) * 20);
+            const frac = i / (count - 1) - 0.5; // -0.5 to +0.5
+
+            if (side === "left" || side === "right") {
+              const dy = frac * spreadY;
+              py = node.cy + dy;
+              const halfSpan = (node.w / 2) * (1 - Math.abs(dy) / (node.h / 2));
+              px = side === "left" ? node.cx - halfSpan : node.cx + halfSpan;
+            } else {
+              const dx = frac * spreadX;
+              px = node.cx + dx;
+              const halfSpan = (node.h / 2) * (1 - Math.abs(dx) / (node.w / 2));
+              py = side === "top" ? node.cy - halfSpan : node.cy + halfSpan;
+            }
+          } else {
+            const t = (count === 1 || isCircle) ? 0.5 : (i + 1) / (count + 1);
+            if (side === "right") {
+              px = node.x + node.w;
+              py = node.y + node.h * t;
+            } else if (side === "left") {
+              px = node.x;
+              py = node.y + node.h * t;
+            } else if (side === "bottom") {
+              px = node.x + node.w * t;
+              py = node.y + node.h;
+            } else {
+              px = node.x + node.w * t;
+              py = node.y;
+            }
+          }
+
+          if (item.role === "from") item.meta.startPt = { x: Math.round(px), y: Math.round(py) };
+          else item.meta.endPt = { x: Math.round(px), y: Math.round(py) };
+        });
+      }
+
+      return edgeMeta;
+    }
+
+    function stubPoint(pt, side, dist) {
+      if (side === "right") return { x: pt.x + dist, y: pt.y };
+      if (side === "left") return { x: pt.x - dist, y: pt.y };
+      if (side === "bottom") return { x: pt.x, y: pt.y + dist };
+      return { x: pt.x, y: pt.y - dist };
+    }
+
+    function segmentIntersectsRect(x1, y1, x2, y2, r) {
+      const minX = Math.min(x1, x2);
+      const maxX = Math.max(x1, x2);
+      const minY = Math.min(y1, y2);
+      const maxY = Math.max(y1, y2);
+      if (Math.abs(x1 - x2) < 0.5) {
+        return x1 > r.x && x1 < r.x + r.w && maxY > r.y && minY < r.y + r.h;
+      }
+      return y1 > r.y && y1 < r.y + r.h && maxX > r.x && minX < r.x + r.w;
+    }
+
+    function uniqueSorted(arr, tol = 2) {
+      const sorted = arr.slice().sort((a, b) => a - b);
+      const out = [];
+      for (const v of sorted) {
+        if (!out.length || Math.abs(v - out[out.length - 1]) > tol) out.push(Math.round(v));
+      }
+      return out;
+    }
+
+    function routeEdgesAStar(layout, edgeMetaList) {
+      const STUB = 22;
+      const PAD = 12;
+      const TURN_PENALTY = 55;
+      const CONGESTION_PENALTY = 150;
+
+      const obstacles = layout.nodes.map((n) => ({
+        id: n.id,
+        x: n.x - PAD,
+        y: n.y - PAD,
+        w: n.w + PAD * 2,
+        h: n.h + PAD * 2
+      }));
+
+      const rawXs = [...layout.xRails];
+      const rawYs = [...layout.yRails];
+      edgeMetaList.forEach((m) => {
+        // Ensure diamond perimeter stubs clear the diamond bounding box cleanly
+        const sDist = m.src.type === "decision" ? Math.max(STUB, Math.abs(m.src.cx - m.startPt.x) < m.src.w / 2 ? STUB + 14 : STUB) : STUB;
+        const eDist = m.dst.type === "decision" ? Math.max(STUB, Math.abs(m.dst.cx - m.endPt.x) < m.dst.w / 2 ? STUB + 14 : STUB) : STUB;
+        m.startStub = stubPoint(m.startPt, m.fromSide, sDist);
+        m.endStub = stubPoint(m.endPt, m.toSide, eDist);
+        rawXs.push(m.startStub.x, m.endStub.x);
+        rawYs.push(m.startStub.y, m.endStub.y);
+      });
+
+      const xs = uniqueSorted(rawXs, 3);
+      const ys = uniqueSorted(rawYs, 3);
+      const nx = xs.length;
+      const ny = ys.length;
+
+      function nearestIdx(arr, val) {
+        let best = 0;
+        let bestD = Infinity;
+        for (let i = 0; i < arr.length; i++) {
+          const d = Math.abs(arr[i] - val);
+          if (d < bestD) { bestD = d; best = i; }
+        }
+        return best;
+      }
+
+      const usedGridEdges = new Map();
+
+      function simplifyPoints(pts) {
+        if (pts.length <= 2) return pts;
+        const out = [pts[0]];
+        for (let i = 1; i < pts.length - 1; i++) {
+          const a = out[out.length - 1];
+          const b = pts[i];
+          const c = pts[i + 1];
+          if ((Math.abs(a.x - b.x) < 1 && Math.abs(b.x - c.x) < 1) ||
+              (Math.abs(a.y - b.y) < 1 && Math.abs(b.y - c.y) < 1)) {
+            continue;
+          }
+          if (Math.abs(a.x - b.x) < 1 && Math.abs(a.y - b.y) < 1) continue;
+          out.push(b);
+        }
+        out.push(pts[pts.length - 1]);
+        return out;
+      }
+
+      const routed = edgeMetaList.map((meta) => {
+        const activeObs = obstacles.filter((o) => o.id !== meta.src.id && o.id !== meta.dst.id);
+
+        const isBlocked = (x1, y1, x2, y2) => {
+          for (const o of activeObs) {
+            if (segmentIntersectsRect(x1, y1, x2, y2, o)) return true;
+          }
+          return false;
+        };
+
+        const alignedH = Math.abs(meta.startPt.y - meta.endPt.y) <= 2 &&
+          ((meta.fromSide === "right" && meta.toSide === "left" && meta.endPt.x > meta.startPt.x) ||
+           (meta.fromSide === "left" && meta.toSide === "right" && meta.endPt.x < meta.startPt.x));
+        const alignedV = Math.abs(meta.startPt.x - meta.endPt.x) <= 2 &&
+          ((meta.fromSide === "bottom" && meta.toSide === "top" && meta.endPt.y > meta.startPt.y) ||
+           (meta.fromSide === "top" && meta.toSide === "bottom" && meta.endPt.y < meta.startPt.y));
+
+        if ((alignedH || alignedV) && !isBlocked(meta.startPt.x, meta.startPt.y, meta.endPt.x, meta.endPt.y)) {
+          return { ...meta, points: [meta.startPt, meta.endPt] };
+        }
+
+        const sx = nearestIdx(xs, meta.startStub.x);
+        const sy = nearestIdx(ys, meta.startStub.y);
+        const gx = nearestIdx(xs, meta.endStub.x);
+        const gy = nearestIdx(ys, meta.endStub.y);
+
+        const keyOf = (ix, iy, dir) => `${ix},${iy},${dir}`;
+        const open = [{ ix: sx, iy: sy, dir: 0, g: 0, f: Math.abs(xs[sx] - xs[gx]) + Math.abs(ys[sy] - ys[gy]) }];
+        const gScore = new Map([[keyOf(sx, sy, 0), 0]]);
+        const cameFrom = new Map();
+        const closed = new Set();
+
+        let goalState = null;
+
+        while (open.length > 0) {
+          let bestIdx = 0;
+          for (let i = 1; i < open.length; i++) {
+            if (open[i].f < open[bestIdx].f) bestIdx = i;
+          }
+          const cur = open.splice(bestIdx, 1)[0];
+          const ck = keyOf(cur.ix, cur.iy, cur.dir);
+          if (closed.has(ck)) continue;
+          closed.add(ck);
+
+          if (cur.ix === gx && cur.iy === gy) {
+            goalState = cur;
+            break;
+          }
+
+          const neighbors = [
+            { ix: cur.ix + 1, iy: cur.iy, dir: 1 },
+            { ix: cur.ix - 1, iy: cur.iy, dir: 1 },
+            { ix: cur.ix, iy: cur.iy + 1, dir: 2 },
+            { ix: cur.ix, iy: cur.iy - 1, dir: 2 }
+          ];
+
+          for (const nb of neighbors) {
+            if (nb.ix < 0 || nb.ix >= nx || nb.iy < 0 || nb.iy >= ny) continue;
+            const nk = keyOf(nb.ix, nb.iy, nb.dir);
+            if (closed.has(nk)) continue;
+
+            const x1 = xs[cur.ix], y1 = ys[cur.iy];
+            const x2 = xs[nb.ix], y2 = ys[nb.iy];
+            if (isBlocked(x1, y1, x2, y2)) continue;
+
+            const dist = Math.abs(x2 - x1) + Math.abs(y2 - y1);
+            const turn = (cur.dir !== 0 && cur.dir !== nb.dir) ? TURN_PENALTY : 0;
+            const segKey = cur.ix < nb.ix || cur.iy < nb.iy
+              ? `${cur.ix},${cur.iy}-${nb.ix},${nb.iy}`
+              : `${nb.ix},${nb.iy}-${cur.ix},${cur.iy}`;
+            const congestion = (usedGridEdges.get(segKey) || 0) * CONGESTION_PENALTY;
+
+            const ng = cur.g + dist + turn + congestion;
+            if (ng < (gScore.get(nk) ?? Infinity)) {
+              gScore.set(nk, ng);
+              cameFrom.set(nk, { prevKey: ck, ix: cur.ix, iy: cur.iy, segKey });
+              const h = Math.abs(xs[nb.ix] - xs[gx]) + Math.abs(ys[nb.iy] - ys[gy]);
+              open.push({ ix: nb.ix, iy: nb.iy, dir: nb.dir, g: ng, f: ng + h });
+            }
+          }
+        }
+
+        let gridPts = [];
+        if (goalState) {
+          let k = keyOf(goalState.ix, goalState.iy, goalState.dir);
+          gridPts.push({ x: xs[goalState.ix], y: ys[goalState.iy] });
+          while (cameFrom.has(k)) {
+            const step = cameFrom.get(k);
+            usedGridEdges.set(step.segKey, (usedGridEdges.get(step.segKey) || 0) + 1);
+            gridPts.push({ x: xs[step.ix], y: ys[step.iy] });
+            k = step.prevKey;
+          }
+          gridPts.reverse();
+        } else {
+          const midX = Math.round((meta.startStub.x + meta.endStub.x) / 2);
+          gridPts = [
+            meta.startStub,
+            { x: midX, y: meta.startStub.y },
+            { x: midX, y: meta.endStub.y },
+            meta.endStub
+          ];
+        }
+
+        const full = [meta.startPt, meta.startStub, ...gridPts, meta.endStub, meta.endPt];
+        const ortho = [full[0]];
+        for (let i = 1; i < full.length; i++) {
+          const prev = ortho[ortho.length - 1];
+          const next = full[i];
+          if (Math.abs(prev.x - next.x) > 0.5 && Math.abs(prev.y - next.y) > 0.5) {
+            ortho.push({ x: next.x, y: prev.y });
+          }
+          ortho.push(next);
+        }
+
+        return { ...meta, points: simplifyPoints(ortho) };
+      });
+
+      separateParallelTracks(routed, 12);
+      return routed;
+    }
+
+    function separateParallelTracks(routedEdges, trackGap) {
+      const segs = [];
+      routedEdges.forEach((re, eIdx) => {
+        const pts = re.points;
+        for (let i = 1; i < pts.length - 2; i++) {
+          const a = pts[i];
+          const b = pts[i + 1];
+          const isH = Math.abs(a.y - b.y) < 1;
+          const isV = Math.abs(a.x - b.x) < 1;
+          if (!isH && !isV) continue;
+          segs.push({
+            eIdx,
+            segIdx: i,
+            orient: isH ? "H" : "V",
+            coord: isH ? Math.round(a.y) : Math.round(a.x),
+            min: isH ? Math.min(a.x, b.x) : Math.min(a.y, b.y),
+            max: isH ? Math.max(a.x, b.x) : Math.max(a.y, b.y)
+          });
+        }
+      });
+
+      const byKey = new Map();
+      segs.forEach((s) => {
+        const k = `${s.orient}:${Math.round(s.coord / 4) * 4}`;
+        if (!byKey.has(k)) byKey.set(k, []);
+        byKey.get(k).push(s);
+      });
+
+      for (const group of byKey.values()) {
+        if (group.length < 2) continue;
+        group.sort((a, b) => a.min - b.min);
+        const clusters = [];
+        for (const seg of group) {
+          let placed = false;
+          for (const cl of clusters) {
+            const overlaps = cl.some((o) => o.eIdx !== seg.eIdx && Math.min(o.max, seg.max) - Math.max(o.min, seg.min) > 4);
+            if (overlaps) {
+              cl.push(seg);
+              placed = true;
+              break;
+            }
+          }
+          if (!placed) clusters.push([seg]);
+        }
+
+        for (const cl of clusters) {
+          if (cl.length < 2) continue;
+          const n = cl.length;
+          cl.forEach((seg, idx) => {
+            const offset = (idx - (n - 1) / 2) * trackGap;
+            const pts = routedEdges[seg.eIdx].points;
+            if (seg.orient === "H") {
+              pts[seg.segIdx].y += offset;
+              pts[seg.segIdx + 1].y += offset;
+            } else {
+              pts[seg.segIdx].x += offset;
+              pts[seg.segIdx + 1].x += offset;
+            }
+          });
+        }
+      }
+    }
+
+    function computeLineJumps(routedEdges) {
+      const vSegs = [];
+      routedEdges.forEach((re, eIdx) => {
+        const pts = re.points;
+        for (let i = 0; i < pts.length - 1; i++) {
+          const a = pts[i], b = pts[i + 1];
+          if (Math.abs(a.x - b.x) < 1) {
+            vSegs.push({ eIdx, x: a.x, minY: Math.min(a.y, b.y), maxY: Math.max(a.y, b.y) });
+          }
+        }
+      });
+
+      const jumpsByEdgeSeg = new Map();
+      routedEdges.forEach((re, eIdx) => {
+        const pts = re.points;
+        for (let i = 0; i < pts.length - 1; i++) {
+          const a = pts[i], b = pts[i + 1];
+          if (Math.abs(a.y - b.y) < 1) {
+            const minX = Math.min(a.x, b.x);
+            const maxX = Math.max(a.x, b.x);
+            const y = a.y;
+            const crossings = [];
+            for (const vs of vSegs) {
+              if (vs.eIdx === eIdx) continue;
+              if (vs.x > minX + 10 && vs.x < maxX - 10 && y > vs.minY + 6 && y < vs.maxY - 6) {
+                crossings.push(vs.x);
+              }
+            }
+            if (crossings.length) {
+              jumpsByEdgeSeg.set(`${eIdx}:${i}`, uniqueSorted(crossings, 8));
+            }
+          }
+        }
+      });
+      return jumpsByEdgeSeg;
+    }
+
+    function buildRoundedPathWithJumps(pts, eIdx, jumpsMap) {
+      const R = 6;
+      const JUMP_R = 6;
+      if (pts.length < 2) return "";
+
+      let d = `M ${pts[0].x} ${pts[0].y}`;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const a = pts[i];
+        const b = pts[i + 1];
+        const isLast = i === pts.length - 2;
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        const len = Math.hypot(dx, dy);
+        if (len < 0.5) continue;
+
+        const dirX = dx / len;
+        const dirY = dy / len;
+
+        let endX = b.x;
+        let endY = b.y;
+        let cornerR = 0;
+        if (!isLast) {
+          const c = pts[i + 2];
+          const nextLen = Math.hypot(c.x - b.x, c.y - b.y);
+          cornerR = Math.min(R, len / 2.2, nextLen / 2.2);
+          endX = b.x - dirX * cornerR;
+          endY = b.y - dirY * cornerR;
+        }
+
+        const jumps = jumpsMap.get(`${eIdx}:${i}`);
+        if (jumps && Math.abs(dy) < 1) {
+          const ordered = dirX > 0 ? jumps : jumps.slice().reverse();
+          for (const jx of ordered) {
+            const beforeX = jx - dirX * JUMP_R;
+            const afterX = jx + dirX * JUMP_R;
+            const valid = dirX > 0
+              ? (beforeX > a.x + 4 && afterX < endX - 4)
+              : (beforeX < a.x - 4 && afterX > endX + 4);
+            if (!valid) continue;
+            const sweep = dirX > 0 ? 1 : 0;
+            d += ` L ${beforeX} ${a.y} A ${JUMP_R} ${JUMP_R} 0 0 ${sweep} ${afterX} ${a.y}`;
+          }
+        }
+
+        d += ` L ${endX} ${endY}`;
+
+        if (!isLast && cornerR > 0.5) {
+          const c = pts[i + 2];
+          const ndx = c.x - b.x;
+          const ndy = c.y - b.y;
+          const nlen = Math.hypot(ndx, ndy);
+          if (nlen > 0.5) {
+            const nextStartX = b.x + (ndx / nlen) * cornerR;
+            const nextStartY = b.y + (ndy / nlen) * cornerR;
+            d += ` Q ${b.x} ${b.y} ${nextStartX} ${nextStartY}`;
+          }
+        }
+      }
+      return d;
+    }
+
+    function boxesOverlap(a, b, pad = 0) {
+      return !(
+        a.x + a.w + pad < b.x ||
+        b.x + b.w + pad < a.x ||
+        a.y + a.h + pad < b.y ||
+        b.y + b.h + pad < a.y
+      );
+    }
+
+    function placeEdgeLabel(pts, labelText, placedBoxes, nodeBoxes) {
+      const estW = Math.max(36, labelText.length * 7.4 + 18);
+      const estH = 22;
+
+      const candidates = [];
+      for (let i = 0; i < pts.length - 1; i++) {
+        const a = pts[i], b = pts[i + 1];
+        const len = Math.hypot(b.x - a.x, b.y - a.y);
+        if (len < 24) continue;
+        const fracs = [0.5, 0.35, 0.65, 0.25, 0.75];
+        for (const f of fracs) {
+          const cx = a.x + (b.x - a.x) * f;
+          const cy = a.y + (b.y - a.y) * f;
+          const box = { x: cx - estW / 2, y: cy - estH / 2, w: estW, h: estH };
+          let hits = 0;
+          for (const nb of nodeBoxes) {
+            if (boxesOverlap(box, nb, 4)) hits += 5;
+          }
+          for (const pb of placedBoxes) {
+            if (boxesOverlap(box, pb, 4)) hits += 3;
+          }
+          const score = hits * 1000 - len + Math.abs(f - 0.5) * 40 + i * 15;
+          candidates.push({ cx, cy, w: estW, h: estH, box, score });
+        }
+      }
+
+      candidates.sort((a, b) => a.score - b.score);
+      const chosen = candidates[0] || {
+        cx: (pts[0].x + pts[pts.length - 1].x) / 2,
+        cy: (pts[0].y + pts[pts.length - 1].y) / 2,
+        w: estW,
+        h: estH
+      };
+      placedBoxes.push({ x: chosen.cx - chosen.w / 2, y: chosen.cy - chosen.h / 2, w: chosen.w, h: chosen.h });
+      return chosen;
+    }
+
+    // =========================================================================
+    // 4. SVG RENDERER & DYNAMIC LEGEND
+    // =========================================================================
+    function renderLegend(config) {
+      const bar = document.getElementById("legend-bar");
+      bar.innerHTML = "";
+      const usedNodeTypes = [...new Set(config.nodes.map((n) => n.type))];
+      const usedEdgeTypes = [...new Set(config.edges.map((e) => e.type || "happy"))];
+      const meta = config.legendMeta || {};
+
+      const nodeSec = document.createElement("div");
+      nodeSec.className = "legend-section";
+      const nTitle = document.createElement("span");
+      nTitle.className = "legend-heading";
+      nTitle.textContent = meta.nodesTitle || "Khối UML";
+      nodeSec.appendChild(nTitle);
+
+      usedNodeTypes.forEach((t) => {
+        const st = NODE_STYLES[t] || NODE_STYLES.system;
+        const item = document.createElement("span");
+        item.className = "legend-item";
+        let iconSvg = "";
+        if (t === "start") {
+          iconSvg = `<svg width="16" height="16"><circle cx="8" cy="8" r="6" fill="#0F172A"/></svg>`;
+        } else if (t === "end") {
+          iconSvg = `<svg width="16" height="16"><circle cx="8" cy="8" r="6.5" fill="#FFF" stroke="#0F172A" stroke-width="1.8"/><circle cx="8" cy="8" r="3.5" fill="#0F172A"/></svg>`;
+        } else if (t === "decision") {
+          iconSvg = `<svg width="18" height="16"><polygon points="9,1 17,8 9,15 1,8" fill="${st.fill}" stroke="${st.stroke}" stroke-width="1.6"/></svg>`;
+        } else {
+          iconSvg = `<svg width="18" height="14"><rect x="1" y="1" width="16" height="12" rx="3" fill="${st.fill}" stroke="${st.stroke}" stroke-width="1.6"/></svg>`;
+        }
+        const label = (meta.nodeTypes && meta.nodeTypes[t]) || t;
+        item.innerHTML = `${iconSvg}<span>${label}</span>`;
+        nodeSec.appendChild(item);
+      });
+
+      const div = document.createElement("div");
+      div.className = "legend-divider";
+
+      const edgeSec = document.createElement("div");
+      edgeSec.className = "legend-section";
+      const eTitle = document.createElement("span");
+      eTitle.className = "legend-heading";
+      eTitle.textContent = meta.edgesTitle || "Loại luồng";
+      edgeSec.appendChild(eTitle);
+
+      usedEdgeTypes.forEach((t) => {
+        const st = EDGE_STYLES[t] || EDGE_STYLES.happy;
+        const item = document.createElement("span");
+        item.className = "legend-item";
+        const dashAttr = st.dash ? `stroke-dasharray="${st.dash}"` : "";
+        const iconSvg = `<svg width="28" height="12">
+          <line x1="1" y1="6" x2="21" y2="6" stroke="${st.stroke}" stroke-width="2.2" ${dashAttr}/>
+          <polygon points="27,6 19,2.5 19,9.5" fill="${st.stroke}"/>
+        </svg>`;
+        const label = (meta.edgeTypes && meta.edgeTypes[t]) || t;
+        item.innerHTML = `${iconSvg}<span>${label}</span>`;
+        edgeSec.appendChild(item);
+      });
+
+      bar.appendChild(nodeSec);
+      bar.appendChild(div);
+      bar.appendChild(edgeSec);
+    }
+
+    function renderDiagram() {
+      const svg = document.getElementById("diagram-svg");
+      svg.innerHTML = "";
+      document.getElementById("diagram-title").textContent = DIAGRAM_CONFIG.title;
+      document.getElementById("diagram-subtitle").textContent = DIAGRAM_CONFIG.subtitle || "";
+
+      const layout = computeLayout(DIAGRAM_CONFIG, currentOrientation);
+      svg.setAttribute("width", layout.width);
+      svg.setAttribute("height", layout.height);
+      svg.setAttribute("viewBox", `0 0 ${layout.width} ${layout.height}`);
+
+      // Defs: Arrow markers per edge type
+      const defs = el("defs", {}, svg);
+      for (const [type, st] of Object.entries(EDGE_STYLES)) {
+        const marker = el("marker", {
+          id: `arrow-${type}`,
+          viewBox: "0 0 10 10",
+          refX: "8.5",
+          refY: "5",
+          markerWidth: "7",
+          markerHeight: "7",
+          orient: "auto-start-reverse"
+        }, defs);
+        el("path", { d: "M 0 1.2 L 9 5 L 0 8.8 z", fill: st.stroke }, marker);
+      }
+
+      // Layer 1: Swimlanes & Headers
+      const laneLayer = el("g", { class: "layer-lanes" }, svg);
+      layout.laneBands.forEach((band) => {
+        const bg = band.bg || (band.index % 2 === 0 ? "#FFFFFF" : "#F8FAFC");
+        if (layout.isHoriz) {
+          el("rect", {
+            x: 0, y: band.start, width: layout.width, height: band.size,
+            fill: bg, stroke: "#E2E8F0", "stroke-width": 1
+          }, laneLayer);
+
+          el("rect", {
+            x: 0, y: band.start, width: layout.headerSize, height: band.size,
+            fill: "#F1F5F9", stroke: "#CBD5E1", "stroke-width": 1
+          }, laneLayer);
+
+          const titleLines = wrapText(band.name, 16);
+          const cy = band.start + band.size / 2;
+          const startY = cy - ((titleLines.length - 1) * 16) / 2 - (band.role ? 8 : 0);
+          titleLines.forEach((line, idx) => {
+            const t = el("text", {
+              x: layout.headerSize / 2,
+              y: startY + idx * 16,
+              "text-anchor": "middle",
+              "dominant-baseline": "central",
+              "font-size": "13.5",
+              "font-weight": "700",
+              fill: "#0F172A"
+            }, laneLayer);
+            t.textContent = line;
+          });
+          if (band.role) {
+            const rt = el("text", {
+              x: layout.headerSize / 2,
+              y: startY + titleLines.length * 16 + 2,
+              "text-anchor": "middle",
+              "dominant-baseline": "central",
+              "font-size": "11",
+              "font-weight": "500",
+              fill: "#64748B"
+            }, laneLayer);
+            rt.textContent = band.role;
+          }
+        } else {
+          el("rect", {
+            x: band.start, y: 0, width: band.size, height: layout.height,
+            fill: bg, stroke: "#E2E8F0", "stroke-width": 1
+          }, laneLayer);
+
+          el("rect", {
+            x: band.start, y: 0, width: band.size, height: layout.headerSize,
+            fill: "#F1F5F9", stroke: "#CBD5E1", "stroke-width": 1
+          }, laneLayer);
+
+          const cx = band.start + band.size / 2;
+          const t = el("text", {
+            x: cx,
+            y: band.role ? layout.headerSize / 2 - 8 : layout.headerSize / 2,
+            "text-anchor": "middle",
+            "dominant-baseline": "central",
+            "font-size": "13.5",
+            "font-weight": "700",
+            fill: "#0F172A"
+          }, laneLayer);
+          t.textContent = band.name;
+
+          if (band.role) {
+            const rt = el("text", {
+              x: cx,
+              y: layout.headerSize / 2 + 10,
+              "text-anchor": "middle",
+              "dominant-baseline": "central",
+              "font-size": "11",
+              "font-weight": "500",
+              fill: "#64748B"
+            }, laneLayer);
+            rt.textContent = band.role;
+          }
+        }
+      });
+
+      // Layer 2: Orthogonal Edges
+      const edgeMeta = assignMultiPorts(DIAGRAM_CONFIG.edges, layout.nodeMap, layout.isHoriz);
+      const routedEdges = routeEdgesAStar(layout, edgeMeta);
+      const jumpsMap = computeLineJumps(routedEdges);
+
+      const edgeLayer = el("g", { class: "layer-edges" }, svg);
+      const nodeLayer = el("g", { class: "layer-nodes" }, svg);
+      const labelLayer = el("g", { class: "layer-labels" }, svg);
+
+      const placedLabelBoxes = [];
+      const nodeBoxes = layout.nodes.map((n) => ({ x: n.x, y: n.y, w: n.w, h: n.h }));
+
+      routedEdges.forEach((re, eIdx) => {
+        const type = re.edge.type || "happy";
+        const st = EDGE_STYLES[type] || EDGE_STYLES.happy;
+        const g = el("g", {
+          class: "edge-group",
+          "data-edge-idx": eIdx,
+          "data-from": re.src.id,
+          "data-to": re.dst.id
+        }, edgeLayer);
+
+        const pathD = buildRoundedPathWithJumps(re.points, eIdx, jumpsMap);
+
+        // Wide invisible hit area
+        el("path", {
+          d: pathD,
+          fill: "none",
+          stroke: "transparent",
+          "stroke-width": "14"
+        }, g);
+
+        // Visible orthogonal path
+        el("path", {
+          class: "edge-path",
+          d: pathD,
+          fill: "none",
+          stroke: st.stroke,
+          "stroke-width": st.width,
+          "stroke-dasharray": st.dash || null,
+          "stroke-linecap": "round",
+          "stroke-linejoin": "round",
+          "marker-end": `url(#arrow-${type})`
+        }, g);
+
+        // White-halo edge label
+        if (re.edge.label) {
+          const pos = placeEdgeLabel(re.points, re.edge.label, placedLabelBoxes, nodeBoxes);
+          const lg = el("g", {
+            class: "edge-group edge-label-group",
+            "data-edge-idx": eIdx,
+            "data-from": re.src.id,
+            "data-to": re.dst.id
+          }, labelLayer);
+
+          el("rect", {
+            x: pos.cx - pos.w / 2,
+            y: pos.cy - pos.h / 2,
+            width: pos.w,
+            height: pos.h,
+            rx: "5",
+            ry: "5",
+            fill: "#FFFFFF",
+            stroke: st.labelBorder,
+            "stroke-width": "1.3"
+          }, lg);
+
+          const txt = el("text", {
+            x: pos.cx,
+            y: pos.cy,
+            "text-anchor": "middle",
+            "dominant-baseline": "central",
+            "font-size": "11",
+            "font-weight": "700",
+            fill: st.labelText,
+            "paint-order": "stroke",
+            stroke: "#FFFFFF",
+            "stroke-width": "3",
+            "stroke-linejoin": "round"
+          }, lg);
+          txt.textContent = re.edge.label;
+        }
+      });
+
+      // Layer 3: UML Activity Nodes
+      layout.nodes.forEach((n) => {
+        const st = NODE_STYLES[n.type] || NODE_STYLES.system;
+        const g = el("g", {
+          class: "node-group",
+          "data-node-id": n.id
+        }, nodeLayer);
+
+        if (n.type === "start") {
+          el("circle", {
+            class: "node-shape",
+            cx: n.cx, cy: n.cy, r: 14,
+            fill: "#0F172A"
+          }, g);
+          if (n.title) {
+            const t = el("text", {
+              x: n.cx, y: n.cy + 27,
+              "text-anchor": "middle",
+              "font-size": "11.5",
+              "font-weight": "700",
+              fill: "#0F172A",
+              "paint-order": "stroke",
+              stroke: "#FFFFFF",
+              "stroke-width": "4",
+              "stroke-linejoin": "round"
+            }, g);
+            t.textContent = n.title;
+          }
+        } else if (n.type === "end") {
+          el("circle", {
+            class: "node-shape",
+            cx: n.cx, cy: n.cy, r: 15,
+            fill: "#FFFFFF", stroke: "#0F172A", "stroke-width": "2.4"
+          }, g);
+          el("circle", {
+            cx: n.cx, cy: n.cy, r: 8.5,
+            fill: "#0F172A"
+          }, g);
+          if (n.title) {
+            const t = el("text", {
+              x: n.cx, y: n.cy + 28,
+              "text-anchor": "middle",
+              "font-size": "11.5",
+              "font-weight": "700",
+              fill: "#0F172A",
+              "paint-order": "stroke",
+              stroke: "#FFFFFF",
+              "stroke-width": "4",
+              "stroke-linejoin": "round"
+            }, g);
+            t.textContent = n.title;
+          }
+        } else if (n.type === "decision") {
+          const pts = [
+            `${n.cx},${n.y}`,
+            `${n.x + n.w},${n.cy}`,
+            `${n.cx},${n.y + n.h}`,
+            `${n.x},${n.cy}`
+          ].join(" ");
+          el("polygon", {
+            class: "node-shape",
+            points: pts,
+            fill: st.fill,
+            stroke: st.stroke,
+            "stroke-width": "2"
+          }, g);
+          const maxChars = n.w > 160 ? 15 : 13;
+          const lines = wrapText(n.title, maxChars);
+          const startY = n.cy - ((lines.length - 1) * 14) / 2;
+          lines.forEach((line, idx) => {
+            const t = el("text", {
+              x: n.cx,
+              y: startY + idx * 14,
+              "text-anchor": "middle",
+              "dominant-baseline": "central",
+              "font-size": "11.5",
+              "font-weight": "700",
+              fill: st.text
+            }, g);
+            t.textContent = line;
+          });
+        } else {
+          // UML Rounded Activity Box (system / user / admin)
+          el("rect", {
+            class: "node-shape",
+            x: n.x, y: n.y, width: n.w, height: n.h,
+            rx: "10", ry: "10",
+            fill: st.fill,
+            stroke: st.stroke,
+            "stroke-width": "1.8"
+          }, g);
+
+          el("rect", {
+            x: n.x + 1, y: n.y + 8, width: 4, height: n.h - 16,
+            rx: "2",
+            fill: st.accent
+          }, g);
+
+          const maxChars = n.w >= 220 ? 25 : 22;
+          const titleLines = wrapText(n.title, maxChars);
+          const totalTextH = titleLines.length * 16;
+          let curY = n.cy - totalTextH / 2 + 8;
+
+          titleLines.forEach((line) => {
+            const t = el("text", {
+              x: n.cx + 2,
+              y: curY,
+              "text-anchor": "middle",
+              "dominant-baseline": "central",
+              "font-size": "12.5",
+              "font-weight": "700",
+              fill: st.text
+            }, g);
+            t.textContent = line;
+            curY += 16;
+          });
+        }
+
+        // Hover & Click Interactions
+        g.addEventListener("mouseenter", (ev) => {
+          if (!selectedId) highlightNode(n.id, routedEdges);
+          showTooltip(ev, n);
+        });
+        g.addEventListener("mousemove", moveTooltip);
+        g.addEventListener("mouseleave", () => {
+          if (!selectedId) clearHighlight();
+          hideTooltip();
+        });
+        g.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          if (selectedId === n.id) {
+            selectedId = null;
+            clearHighlight();
+          } else {
+            selectedId = n.id;
+            highlightNode(n.id, routedEdges);
+          }
+        });
+      });
+
+      // Bind edge hover & click highlights
+      svg.querySelectorAll(".edge-group").forEach((eg) => {
+        const idx = Number(eg.getAttribute("data-edge-idx"));
+        eg.addEventListener("mouseenter", () => {
+          if (!selectedId) highlightEdge(idx, routedEdges);
+        });
+        eg.addEventListener("mouseleave", () => {
+          if (!selectedId) clearHighlight();
+        });
+        eg.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          const key = `edge-${idx}`;
+          if (selectedId === key) {
+            selectedId = null;
+            clearHighlight();
+          } else {
+            selectedId = key;
+            highlightEdge(idx, routedEdges);
+          }
+        });
+      });
+
+      svg.addEventListener("click", () => {
+        selectedId = null;
+        clearHighlight();
+      });
+
+      renderLegend(DIAGRAM_CONFIG);
+    }
+
+    function highlightNode(nodeId, routedEdges) {
+      const svg = document.getElementById("diagram-svg");
+      const relatedNodes = new Set([nodeId]);
+      const relatedEdges = new Set();
+
+      routedEdges.forEach((re, idx) => {
+        if (re.src.id === nodeId || re.dst.id === nodeId) {
+          relatedEdges.add(idx);
+          relatedNodes.add(re.src.id);
+          relatedNodes.add(re.dst.id);
+        }
+      });
+
+      svg.querySelectorAll(".node-group").forEach((elNode) => {
+        const id = elNode.getAttribute("data-node-id");
+        elNode.classList.toggle("dimmed", !relatedNodes.has(id));
+        elNode.classList.toggle("highlighted", id === nodeId);
+      });
+
+      svg.querySelectorAll(".edge-group").forEach((elEdge) => {
+        const idx = Number(elEdge.getAttribute("data-edge-idx"));
+        elEdge.classList.toggle("dimmed", !relatedEdges.has(idx));
+        elEdge.classList.toggle("highlighted", relatedEdges.has(idx));
+      });
+    }
+
+    function highlightEdge(edgeIdx, routedEdges) {
+      const svg = document.getElementById("diagram-svg");
+      const re = routedEdges[edgeIdx];
+      if (!re) return;
+      const relatedNodes = new Set([re.src.id, re.dst.id]);
+
+      svg.querySelectorAll(".node-group").forEach((elNode) => {
+        const id = elNode.getAttribute("data-node-id");
+        elNode.classList.toggle("dimmed", !relatedNodes.has(id));
+      });
+
+      svg.querySelectorAll(".edge-group").forEach((elEdge) => {
+        const idx = Number(elEdge.getAttribute("data-edge-idx"));
+        elEdge.classList.toggle("dimmed", idx !== edgeIdx);
+        elEdge.classList.toggle("highlighted", idx === edgeIdx);
+      });
+    }
+
+    function clearHighlight() {
+      const svg = document.getElementById("diagram-svg");
+      svg.querySelectorAll(".dimmed, .highlighted").forEach((item) => {
+        item.classList.remove("dimmed", "highlighted");
+      });
+    }
+
+    // Tooltip Helpers
+    const tooltip = document.getElementById("tooltip");
+    function showTooltip(ev, node) {
+      const laneObj = DIAGRAM_CONFIG.lanes.find((l) => l.id === node.lane);
+      const laneName = laneObj ? `${laneObj.name}${laneObj.role ? " (" + laneObj.role + ")" : ""}` : node.lane;
+      const typeLabel = (DIAGRAM_CONFIG.legendMeta.nodeTypes && DIAGRAM_CONFIG.legendMeta.nodeTypes[node.type]) || node.type;
+      tooltip.innerHTML = `
+        <div class="tooltip-title">${node.title || node.id}</div>
+        <div class="tooltip-meta">Lane: ${laneName} | ${typeLabel}</div>
+      `;
+      tooltip.classList.add("visible");
+      moveTooltip(ev);
+    }
+
+    function moveTooltip(ev) {
+      const pad = 14;
+      let left = ev.clientX + pad;
+      let top = ev.clientY + pad;
+      const rect = tooltip.getBoundingClientRect();
+      if (left + rect.width > window.innerWidth - 12) {
+        left = ev.clientX - rect.width - pad;
+      }
+      if (top + rect.height > window.innerHeight - 12) {
+        top = ev.clientY - rect.height - pad;
+      }
+      tooltip.style.left = `${left}px`;
+      tooltip.style.top = `${top}px`;
+    }
+
+    function hideTooltip() {
+      tooltip.classList.remove("visible");
+    }
+
+    // =========================================================================
+    // 5. ZOOM, PAN & EXPORT (SVG / PNG 2x)
+    // =========================================================================
+    const stage = document.getElementById("canvas-stage");
+    const viewport = document.getElementById("viewport");
+    const zoomLabel = document.getElementById("zoom-label");
+
+    function applyZoom(z) {
+      currentZoom = Math.min(2.2, Math.max(0.3, z));
+      stage.style.transform = `scale(${currentZoom})`;
+      zoomLabel.textContent = `${Math.round(currentZoom * 100)}%`;
+    }
+
+    function fitToViewport() {
+      const svg = document.getElementById("diagram-svg");
+      const w = Number(svg.getAttribute("width")) + 48;
+      const h = Number(svg.getAttribute("height")) + 48;
+      if (!w || !h) return;
+      const scaleX = (viewport.clientWidth - 16) / w;
+      const scaleY = (viewport.clientHeight - 16) / h;
+      applyZoom(Math.min(1, scaleX, scaleY));
+    }
+
+    document.getElementById("btn-zoom-in").addEventListener("click", () => applyZoom(currentZoom + 0.15));
+    document.getElementById("btn-zoom-out").addEventListener("click", () => applyZoom(currentZoom - 0.15));
+    document.getElementById("btn-fit").addEventListener("click", fitToViewport);
+
+    document.getElementById("btn-horizontal").addEventListener("click", (e) => {
+      currentOrientation = "horizontal";
+      selectedId = null;
+      e.target.classList.add("active");
+      document.getElementById("btn-vertical").classList.remove("active");
+      renderDiagram();
+      fitToViewport();
+    });
+
+    document.getElementById("btn-vertical").addEventListener("click", (e) => {
+      currentOrientation = "vertical";
+      selectedId = null;
+      e.target.classList.add("active");
+      document.getElementById("btn-horizontal").classList.remove("active");
+      renderDiagram();
+      fitToViewport();
+    });
+
+    // Drag-to-pan on viewport
+    let isPanning = false, startX = 0, startY = 0, scrollL = 0, scrollT = 0;
+    viewport.addEventListener("mousedown", (e) => {
+      if (e.target.closest(".node-group") || e.target.closest(".edge-group")) return;
+      isPanning = true;
+      viewport.classList.add("panning");
+      startX = e.pageX - viewport.offsetLeft;
+      startY = e.pageY - viewport.offsetTop;
+      scrollL = viewport.scrollLeft;
+      scrollT = viewport.scrollTop;
+    });
+    window.addEventListener("mouseup", () => {
+      isPanning = false;
+      viewport.classList.remove("panning");
+    });
+    viewport.addEventListener("mousemove", (e) => {
+      if (!isPanning) return;
+      e.preventDefault();
+      const x = e.pageX - viewport.offsetLeft;
+      const y = e.pageY - viewport.offsetTop;
+      viewport.scrollLeft = scrollL - (x - startX);
+      viewport.scrollTop = scrollT - (y - startY);
+    });
+
+    function buildExportSvgString() {
+      const svg = document.getElementById("diagram-svg");
+      const clone = svg.cloneNode(true);
+      clone.querySelectorAll(".dimmed, .highlighted").forEach((n) => {
+        n.classList.remove("dimmed", "highlighted");
+      });
+      clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+      clone.style.background = "#FFFFFF";
+      const style = document.createElementNS(SVG_NS, "style");
+      style.textContent = `text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }`;
+      clone.insertBefore(style, clone.firstChild);
+      return new XMLSerializer().serializeToString(clone);
+    }
+
+    document.getElementById("btn-export-svg").addEventListener("click", () => {
+      const svgStr = buildExportSvgString();
+      const blob = new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "khieu-nai-va-doi-soat-swimlane.svg";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("btn-export-png").addEventListener("click", () => {
+      const svg = document.getElementById("diagram-svg");
+      const w = Number(svg.getAttribute("width"));
+      const h = Number(svg.getAttribute("height"));
+      const scale = 2;
+      const svgStr = buildExportSvgString();
+      const blob = new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        canvas.width = w * scale;
+        canvas.height = h * scale;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.scale(scale, scale);
+        ctx.drawImage(img, 0, 0);
+        URL.revokeObjectURL(url);
+        const a = document.createElement("a");
+        a.href = canvas.toDataURL("image/png");
+        a.download = "khieu-nai-va-doi-soat-swimlane-2x.png";
+        a.click();
+      };
+      img.src = url;
+    });
+
+    // Initial Boot
+    renderDiagram();
+    fitToViewport();
+  </script>
+</body>
+</html>
